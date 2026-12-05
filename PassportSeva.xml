@@ -1,0 +1,2573 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='PSTheme' b:templateVersion='1.5.5' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale.language' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <b:attr name='xmlns' value=''/>
+  <b:attr name='xmlns:b' value=''/>
+  <b:attr name='xmlns:expr' value=''/>
+  <b:attr name='xmlns:data' value=''/>
+  <b:attr cond='data:blog.locale.language == &quot;in&quot;' name='lang' value='id'/>
+  <head>
+    <link href='https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css' rel='stylesheet'/>
+    <link href='https://fonts.googleapis.com/css2?family=Sail&amp;display=swap' rel='stylesheet'/>
+    <meta charset='UTF-8'/>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+    <meta content='max-image-preview:large' name='robots'/>
+    <b:include data='blog' name='all-head-content'/>
+
+    <link expr:href='data:blog.blogspotFaviconUrl' rel='apple-touch-icon' sizes='152x152'/>
+    <link expr:href='data:blog.blogspotFaviconUrl' rel='icon' type='image/x-icon'/>
+    <link expr:href='data:blog.blogspotFaviconUrl' rel='shortcut icon' type='image/x-icon'/>
+
+    <b:if cond='data:view.isMultipleItems'>
+      <b:if cond='data:view.isHomepage'>
+        <title><data:blog.title/></title>
+      <b:elseif cond='data:view.search.query'/>
+        <title><data:messages.search/>: <data:view.search.query/></title>
+      <b:elseif cond='data:view.search.label'/>
+        <title><data:blog.pageName/> - <data:blog.title/></title>
+      <b:elseif cond='data:view.isArchive'/>
+        <title>Blog archive in: <data:blog.pageName/></title>
+      <b:else/>
+        <title>Blog - <data:blog.title/></title>
+      </b:if>
+    <b:elseif cond='data:view.isError'/>
+      <title>Error 404: Not Found!</title>
+    <b:else/>
+      <b:if cond='(data:blog.pageName.length + data:blog.title.length) gt 57'>
+        <title><data:blog.pageName/></title>
+      <b:else/>
+        <title><data:blog.pageName/> - <data:blog.title/></title>
+      </b:if>
+    </b:if>
+
+    <b:if cond='!data:view.isLayoutMode'>
+    <b:skin version='1.3.3'><![CDATA[
+/* Variable definitions
+   ====================
+   <Group description="Brand Colors" selector="body">
+   <Variable name="brand.navy" description="Navy (main dark)" type="color" default="#12355b" value="#12355b"/>
+   <Variable name="brand.blue" description="Blue" type="color" default="#1565c0" value="#1565c0"/>
+   <Variable name="brand.blue.d" description="Blue Dark" type="color" default="#0d47a1" value="#0d47a1"/>
+   <Variable name="brand.purple" description="Purple" type="color" default="#5b5fc7" value="#5b5fc7"/>
+   <Variable name="brand.orange" description="Orange (accent)" type="color" default="#f47920" value="#f47920"/>
+   <Variable name="brand.orange.d" description="Orange Dark (hover)" type="color" default="#d9650f" value="#d9650f"/>
+   <Variable name="brand.green" description="Green" type="color" default="#138808" value="#138808"/>
+   <Variable name="brand.yellow" description="Top Bar Yellow" type="color" default="#FFF2CF" value="#FFF2CF"/>
+   <Variable name="brand.yellow.line" description="Yellow Line" type="color" default="#e6c200" value="#e6c200"/>
+   <Variable name="brand.white" description="White" type="color" default="#ffffff" value="#ffffff"/>
+   <Variable name="brand.black" description="Black" type="color" default="#111111" value="#111111"/>
+   </Group>
+   <Group description="Page and Text Colors" selector="body">
+   <Variable name="page.bg" description="Page Background" type="color" default="#f2f5f9" value="#f2f5f9"/>
+   <Variable name="page.surface" description="Surface / Header Background" type="color" default="#ffffff" value="#ffffff"/>
+   <Variable name="page.card.bg" description="Card Background" type="color" default="#f7f9fc" value="#f7f9fc"/>
+   <Variable name="page.text" description="Main Text" type="color" default="#222b36" value="#222b36"/>
+   <Variable name="page.text.soft" description="Soft Text" type="color" default="#444444" value="#444444"/>
+   <Variable name="page.muted" description="Muted Text" type="color" default="#5f6b7a" value="#5f6b7a"/>
+   <Variable name="page.border" description="Border" type="color" default="#d9e0e8" value="#d9e0e8"/>
+   <Variable name="page.dot" description="Dots / Dividers" type="color" default="#c9d2de" value="#c9d2de"/>
+   </Group>
+   <Group description="Tint Colors" selector="body">
+   <Variable name="tint.blue.soft" description="Blue Soft" type="color" default="#eaf1fb" value="#eaf1fb"/>
+   <Variable name="tint.navy.tint" description="Navy Tint" type="color" default="#dfe7f1" value="#dfe7f1"/>
+   <Variable name="tint.orange.tint" description="Orange Tint" type="color" default="#fde4cf" value="#fde4cf"/>
+   <Variable name="tint.green.tint" description="Green Tint" type="color" default="#d6eed3" value="#d6eed3"/>
+   <Variable name="tint.blue.tint" description="Blue Tint" type="color" default="#dbe8f8" value="#dbe8f8"/>
+   <Variable name="tint.notice.top" description="Notice Top" type="color" default="#fff3da" value="#fff3da"/>
+   <Variable name="tint.notice.mid" description="Notice Middle" type="color" default="#fffaf0" value="#fffaf0"/>
+   </Group>
+   <Group description="Scrollbar Colors" selector="body">
+   <Variable name="scroll.scroll.thumb" description="Scrollbar Thumb" type="color" default="#c9c5dc" value="#c9c5dc"/>
+   <Variable name="scroll.scroll.track" description="Scrollbar Track" type="color" default="#f1f1f6" value="#f1f1f6"/>
+   </Group>
+   <Group description="Overlays (rgba)" selector="body">
+   <Variable name="overlay.overlay" description="Menu Overlay" type="string" default="rgba(10, 25, 45, .55)" value="rgba(10, 25, 45, .55)"/>
+   <Variable name="overlay.hero.shade.1" description="Hero Shade 1 (dark)" type="string" default="rgba(10, 25, 45, .82)" value="rgba(10, 25, 45, .82)"/>
+   <Variable name="overlay.hero.shade.2" description="Hero Shade 2 (medium)" type="string" default="rgba(10, 25, 45, .55)" value="rgba(10, 25, 45, .55)"/>
+   <Variable name="overlay.hero.shade.3" description="Hero Shade 3 (light)" type="string" default="rgba(10, 25, 45, .25)" value="rgba(10, 25, 45, .25)"/>
+   <Variable name="overlay.white.soft" description="White Soft Text" type="string" default="rgba(255, 255, 255, .95)" value="rgba(255, 255, 255, .95)"/>
+   <Variable name="overlay.white.line" description="White Line" type="string" default="rgba(255, 255, 255, .35)" value="rgba(255, 255, 255, .35)"/>
+   <Variable name="overlay.shadow.img" description="Image Drop Shadow" type="string" default="rgba(0, 0, 0, .45)" value="rgba(0, 0, 0, .45)"/>
+   </Group>
+   <Group description="Gradients" selector="body">
+   <Variable name="gradient.grad.blue" description="Blue Gradient" type="string" default="linear-gradient(135deg, var(--blue), var(--purple))" value="linear-gradient(135deg, var(--blue), var(--purple))"/>
+   <Variable name="gradient.grad.hero" description="Hero / Footer Gradient" type="string" default="linear-gradient(120deg, var(--navy), var(--blue-d))" value="linear-gradient(120deg, var(--navy), var(--blue-d))"/>
+   <Variable name="gradient.grad.notice" description="Notice Gradient" type="string" default="linear-gradient(180deg, var(--notice-top) 0%, var(--notice-mid) 55%, var(--white) 100%)" value="linear-gradient(180deg, var(--notice-top) 0%, var(--notice-mid) 55%, var(--white) 100%)"/>
+   </Group>
+   <Group description="Shadows" selector="body">
+   <Variable name="shadow.shadow" description="Card Shadow" type="string" default="0 2px 8px rgba(18, 53, 91, .10)" value="0 2px 8px rgba(18, 53, 91, .10)"/>
+   <Variable name="shadow.shadow.hover" description="Hover Shadow" type="string" default="0 6px 16px rgba(18, 53, 91, .18)" value="0 6px 16px rgba(18, 53, 91, .18)"/>
+   <Variable name="shadow.shadow.lg" description="Large Shadow" type="string" default="0 12px 24px rgba(18, 53, 91, .14)" value="0 12px 24px rgba(18, 53, 91, .14)"/>
+   <Variable name="shadow.shadow.btn" description="Button Shadow" type="string" default="0 2px 6px rgba(21, 101, 192, .35)" value="0 2px 6px rgba(21, 101, 192, .35)"/>
+   <Variable name="shadow.shadow.drawer" description="Drawer Shadow" type="string" default="6px 0 24px rgba(0, 0, 0, .25)" value="6px 0 24px rgba(0, 0, 0, .25)"/>
+   <Variable name="shadow.shadow.cookie" description="Cookie Box Shadow" type="string" default="0 10px 30px rgba(0, 0, 0, .2)" value="0 10px 30px rgba(0, 0, 0, .2)"/>
+   </Group>
+   <Group description="Corner Radius" selector="body">
+   <Variable name="radius.radius" description="Small Radius" type="length" default="6px" value="6px"/>
+   <Variable name="radius.radius.md" description="Medium Radius" type="length" default="12px" value="12px"/>
+   <Variable name="radius.radius.lg" description="Large Radius" type="length" default="16px" value="16px"/>
+   <Variable name="radius.radius.pill" description="Pill Radius" type="length" default="20px" value="20px"/>
+   </Group>
+   <Group description="Fonts" selector="body">
+   <Variable name="font.font" description="Main Font" type="string" default="'Noto Sans', 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" value="&#39;Noto Sans&#39;, &#39;Open Sans&#39;, system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Arial, sans-serif"/>
+   <Variable name="font.font.topbar" description="Top Bar Font" type="string" default="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" value="&#39;Segoe UI&#39;, Tahoma, Geneva, Verdana, sans-serif"/>
+   <Variable name="font.font.sail" description="Script Font (Sail)" type="string" default="'Sail', system-ui" value="&#39;Sail&#39;, system-ui"/>
+   </Group>
+   <Group description="Body Text" selector="body">
+   <Variable name="body.font.size" description="Body Font Size" type="length" default="15.5px" value="15.5px"/>
+   <Variable name="body.line.height" description="Body Line Height" type="string" default="1.65" value="1.65"/>
+   </Group>
+   <Group description="Map Widget" selector="body">
+   <Variable name="map.primary" description="Map Button Color" type="color" default="#0f62fe" value="#0f62fe"/>
+   <Variable name="map.primary.hover" description="Map Button Hover" type="color" default="#0043ce" value="#0043ce"/>
+   <Variable name="map.card.bg" description="Map Card Background" type="string" default="rgba(255,255,255,.94)" value="rgba(255,255,255,.94)"/>
+   <Variable name="map.text" description="Map Text" type="color" default="#111827" value="#111827"/>
+   <Variable name="map.muted" description="Map Muted Text" type="color" default="#4b5563" value="#4b5563"/>
+   <Variable name="map.border" description="Map Border" type="color" default="#d1d5db" value="#d1d5db"/>
+   <Variable name="map.bg" description="Map Background" type="color" default="#e5e7eb" value="#e5e7eb"/>
+   <Variable name="map.tint" description="Map Tint Overlay" type="string" default="rgba(15,23,42,.22)" value="rgba(15,23,42,.22)"/>
+   <Variable name="map.dark.hover" description="Map Dark Button Hover" type="color" default="#1f2937" value="#1f2937"/>
+   <Variable name="map.divider" description="Map Divider Text" type="color" default="#6b7280" value="#6b7280"/>
+   </Group>
+*/
+
+:root {
+  /* Brand Colors */
+  --navy: $(brand.navy);
+  --blue: $(brand.blue);
+  --blue-d: $(brand.blue.d);
+  --purple: $(brand.purple);
+  --orange: $(brand.orange);
+  --orange-d: $(brand.orange.d);
+  --green: $(brand.green);
+  --yellow: $(brand.yellow);
+  --yellow-line: $(brand.yellow.line);
+  --white: $(brand.white);
+  --black: $(brand.black);
+  /* Page and Text Colors */
+  --bg: $(page.bg);
+  --surface: $(page.surface);
+  --card-bg: $(page.card.bg);
+  --text: $(page.text);
+  --text-soft: $(page.text.soft);
+  --muted: $(page.muted);
+  --border: $(page.border);
+  --dot: $(page.dot);
+  /* Tint Colors */
+  --blue-soft: $(tint.blue.soft);
+  --navy-tint: $(tint.navy.tint);
+  --orange-tint: $(tint.orange.tint);
+  --green-tint: $(tint.green.tint);
+  --blue-tint: $(tint.blue.tint);
+  --notice-top: $(tint.notice.top);
+  --notice-mid: $(tint.notice.mid);
+  /* Scrollbar Colors */
+  --scroll-thumb: $(scroll.scroll.thumb);
+  --scroll-track: $(scroll.scroll.track);
+  /* Overlays (rgba) */
+  --overlay: $(overlay.overlay);
+  --hero-shade-1: $(overlay.hero.shade.1);
+  --hero-shade-2: $(overlay.hero.shade.2);
+  --hero-shade-3: $(overlay.hero.shade.3);
+  --white-soft: $(overlay.white.soft);
+  --white-line: $(overlay.white.line);
+  --shadow-img: $(overlay.shadow.img);
+  /* Gradients */
+  --grad-blue: $(gradient.grad.blue);
+  --grad-hero: $(gradient.grad.hero);
+  --grad-notice: $(gradient.grad.notice);
+  /* Shadows */
+  --shadow: $(shadow.shadow);
+  --shadow-hover: $(shadow.shadow.hover);
+  --shadow-lg: $(shadow.shadow.lg);
+  --shadow-btn: $(shadow.shadow.btn);
+  --shadow-drawer: $(shadow.shadow.drawer);
+  --shadow-cookie: $(shadow.shadow.cookie);
+  /* Corner Radius */
+  --radius: $(radius.radius);
+  --radius-md: $(radius.radius.md);
+  --radius-lg: $(radius.radius.lg);
+  --radius-pill: $(radius.radius.pill);
+  /* Fonts */
+  --font: $(font.font);
+  --font-topbar: $(font.font.topbar);
+  --font-sail: $(font.font.sail);
+} 
+
+ 
+
+* { box-sizing: border-box; margin: 0; padding: 0; } 
+html { scroll-behavior: smooth; } 
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: $(body.line.height); font-size: $(body.font.size); -webkit-font-smoothing: antialiased; } 
+body.menu-open { overflow: hidden; } 
+a { color: var(--blue); text-decoration: none; transition: .2s; } 
+a:hover { color: var(--orange-d); } 
+img { max-width: 100%; height: auto; } 
+ul { list-style: none; } 
+.flex { display: flex; } 
+.hidden { display: none!important; } 
+.opacity { opacity: .75; } 
+
+ 
+
+ .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; padding: 6px 8px; background: var(--yellow); color: var(--black); font-family: var(--font-topbar); font-size: 9.5px; font-weight: 600; border-bottom: 1px solid var(--yellow-line); } .top-bar-left { display: flex; align-items: center; white-space: nowrap; } .top-bar-right a { display: flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--black); text-decoration: none; transition: opacity .2s ease; } .top-bar-right a:hover { opacity: .75; } @media (max-width:380px) { .top-bar { font-size: 8.5px; padding: 6px 5px; } } 
+
+ .mainH { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 6px 4%; background: var(--surface); border-bottom: 3px solid var(--orange); } .main-head { flex: 1 1 auto; min-width: 0; text-align: left; } .main-head .widget, .main-head .Header { margin: 0; } .main-head .header-widget { text-align: left; } .main-head a.header-image-wrapper { display: inline-block; } .main-head img { display: block; width: auto; height: auto; max-height: 44px; max-width: 100%; margin: 0; } .main-head h1, .main-head h3, .main-head .title { font-size: 1.2rem; font-weight: 700; color: var(--navy); line-height: 1.2; } .main-head a { color: var(--navy); } .main-head .description { font-size: .82rem; color: var(--muted); } .head-icons { flex: 0 0 auto; margin-left: auto; } .head-icons h3 { display: none; } .head-icons ul { display: flex; align-items: center; gap: 4px; } .head-icons li a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 44px; padding: 6px 8px; font-size: 0; font-weight: 600; line-height: 1.1; color: var(--navy); border-radius: var(--radius); } .head-icons li a:hover { background: var(--bg); color: var(--orange-d); } .head-icons li a svg { width: 22px; height: 22px; display: block; } .head-icons li a.no-icon { font-size: 11px; } 
+
+ .search-head { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; display: none; align-items: center; padding: 6px 4%; background: var(--surface); } .mainH.search-open .search-head { display: flex; } .mainH.search-open .main-head, .mainH.search-open .head-icons { visibility: hidden; } .search-head .widget { width: 100%; margin: 0; } .search-head h3 { display: none; } .search-head form { display: flex; align-items: center; gap: 8px; width: 100%; } .search-head .search-input { flex: 1; display: flex; min-width: 0; border: 2px solid var(--blue); border-radius: var(--radius); overflow: hidden; background: var(--white); } .search-head input:not([type=submit]) { width: 100%; min-width: 0; padding: 8px 12px; border: 0; font-family: inherit; font-size: .95rem; color: var(--text); outline: none; background: var(--white); } .search-head input[type=submit] { padding: 9px 12px; border: 0; border-radius: var(--radius); background: var(--blue); color: var(--white); font-family: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; } .search-head input[type=submit]:hover { background: var(--blue-d); } .search-head .search-close { width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); color: var(--navy); font-size: 1.1rem; line-height: 1; cursor: pointer; } .search-head .search-close:hover { background: var(--orange); border-color: var(--orange); color: var(--white); } 
+
+ .menu-overlay { position: fixed; inset: 0; z-index: 998; background: var(--overlay); opacity: 0; visibility: hidden; transition: opacity .3s ease,visibility .3s ease; } body.menu-open .menu-overlay { opacity: 1; visibility: visible; } .menu-drawer { position: fixed; top: 0; left: 0; height: 100%; width: min(86%,340px); z-index: 999; display: flex; flex-direction: column; background: var(--surface); box-shadow: var(--shadow-drawer); transform: translateX(-100%); visibility: hidden; transition: transform .3s ease,visibility .3s ease; overflow-y: auto; } body.menu-open .menu-drawer { transform: translateX(0); visibility: visible; } .drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--navy); border-bottom: 3px solid var(--orange); color: var(--white); font-weight: 700; font-size: 1.05rem; } .drawer-close { width: 34px; height: 34px; border: 1px solid var(--white-line); border-radius: var(--radius); background: transparent; color: var(--white); font-size: 1.05rem; line-height: 1; cursor: pointer; } .drawer-close:hover { background: var(--orange); border-color: var(--orange); } .menu-drawer .widget>h3, .menu-drawer .widget>.title { display: none; } .menu-drawer .widget { margin: 0; } .menu-head ul { display: block; } .menu-head li a { display: block; padding: 13px 20px; color: var(--navy); font-weight: 600; font-size: .95rem; border-bottom: 1px solid var(--border); } .menu-head li a:hover { background: var(--bg); color: var(--orange-d); } .menu-auth { padding: 18px 18px 6px; } .auth-btns { display: flex; gap: 10px; } .auth-btns a { flex: 1; text-align: center; padding: 10px 12px; border-radius: var(--radius); font-weight: 700; font-size: .92rem; } .auth-btns .btn-login { background: var(--blue); color: var(--white); border: 2px solid var(--blue); } .auth-btns .btn-login:hover { background: var(--blue-d); border-color: var(--blue-d); color: var(--white); } .auth-btns .btn-register { background: var(--white); color: var(--orange-d); border: 2px solid var(--orange); } .auth-btns .btn-register:hover { background: var(--orange); color: var(--white); } .menu-help { margin-top: auto; padding: 14px 18px 22px; } .drawer-help { background: var(--yellow); border: 1px solid var(--yellow-line); border-radius: var(--radius); padding: 12px 14px; text-align: center; } .drawer-help .help-label { font-size: 12px; font-weight: 600; color: var(--black); margin-bottom: 2px; } .drawer-help a { display: inline-flex; align-items: center; gap: 6px; color: var(--black); font-weight: 700; font-size: 15px; } .drawer-help a:hover { opacity: .75; color: var(--black); } 
+
+ .main-widget { background: var(--surface); border-bottom: 1px solid var(--border); } .main-widget .widget { margin: 0; } .main-widget h3 { display: none; } .ticker { position: relative; overflow: hidden; height: 30px; display: flex; align-items: center; } .ticker-track { display: flex; width: max-content; animation: ticker-scroll 40s linear infinite; will-change: transform; } .ticker:hover .ticker-track { animation-play-state: paused; } .ticker-set { display: flex; flex: 0 0 auto; align-items: center; } .ticker-set li { flex: 0 0 auto; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--navy); line-height: 30px; } .ticker-set li::after { content: "\2022"; margin: 0 16px; color: var(--orange); } @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }  .hero-section h3 { display: none; } .hero-section .widget { margin: 0; } .hero { position: relative; overflow: hidden; min-height: 200px; display: flex; align-items: center; background: var(--grad-hero); } .hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; background-repeat: no-repeat; } .hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg,var(--hero-shade-1) 0%,var(--hero-shade-2) 55%,var(--hero-shade-3) 100%); } .hero-inner { position: relative; z-index: 2; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 20px 4%; } .hero-text { flex: 1 1 60%; min-width: 0; color: var(--white); text-align: left; } .hero-text h2 { font-size: clamp(1.25rem,4.6vw,2.6rem); font-weight: 700; line-height: 1.2; text-transform: uppercase; letter-spacing: .5px; color: var(--white); } .hero-text h2::after { content: ""; display: block; width: 50px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--orange); } .hero-text p { margin-top: 10px; max-width: 520px; font-size: clamp(.85rem,2.7vw,1.15rem); line-height: 1.5; color: var(--white-soft); } .hero-img { flex: 0 0 38%; max-width: 38%; text-align: right; } .hero-img img { display: inline-block; width: auto; max-width: 100%; max-height: 150px; filter: drop-shadow(0 8px 18px var(--shadow-img)); } 
+
+ .quick-links-section { padding: 22px 4% 4px; } .quick-links-section .widget { margin: 0; } .quick-links-section h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 14px; } .quick-links-section h3::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; background: var(--orange); } .ql-links ul { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; } .ql-links li:last-child:nth-child(odd) { grid-column: 1/-1; } .ql-links li a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; height: 100%; min-height: 108px; padding: 16px 8px 12px; text-align: center; background: var(--yellow); border-radius: 5px; color: var(--navy); font-weight: 600; font-size: .84rem; line-height: 1.35; transition: transform .2s,box-shadow .2s,color .2s; } .ql-links li a svg { flex: 0 0 auto; display: block; width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); transition: background .2s,color .2s; } .ql-links li a:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); color: var(--orange-d); } .ql-links li a:hover svg { background: var(--orange); color: var(--white); } 
+
+ .service-section { padding: 22px 4% 28px; background: var(--white); } .service-section .widget { margin: 0; } .service-section h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); line-height: 1.25; margin: 0 0 14px; } .service-section h3::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; background: var(--orange); } .svc-links ul { display: grid; grid-template-columns: repeat(1,minmax(0,1fr)); gap: 10px; counter-reset: svc; margin: 0; padding: 0; list-style: none; } .svc-links li { counter-increment: svc; margin: 0; padding: 0; } .svc-links li a { --c: var(--navy); --t: var(--navy-tint); position: relative; display: flex; flex-direction: row; align-items: center; gap: 14px; height: 100%; min-height: 64px; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--navy); font-weight: 600; font-size: .92rem; line-height: 1.4; transition: transform .2s,border-color .2s,box-shadow .2s; } .svc-links li:nth-child(4n+2) a { --c: var(--orange-d); --t: var(--orange-tint); } .svc-links li:nth-child(4n+3) a { --c: var(--green); --t: var(--green-tint); } .svc-links li:nth-child(4n+4) a { --c: var(--blue); --t: var(--blue-tint); } .svc-links li a::before { content: counter(svc); flex: 0 0 40px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--t); color: var(--white); font-family: var(--font-sail); font-size: 1.2rem; font-weight: 400; line-height: 1; } .svc-links li a::after { content: "\203A"; margin-left: auto; padding-left: 4px; font-size: 1.6rem; line-height: 1; color: var(--c); flex: 0 0 auto; } .svc-links li a:hover, .svc-links li a:active { border-color: var(--c); box-shadow: var(--shadow-hover); color: var(--navy); } .svc-links li a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } 
+
+ .slider-stats { background: var(--surface); padding: 24px 4% 22px; text-align: center; } .stats-section .widget { margin: 0; } .stats-section h3 { font-size: 1.5rem; font-weight: 700; color: var(--text); line-height: 1.25; margin-bottom: 18px; } .slider-stats .stats-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .stat-card { flex: 0 0 100%; min-width: 0; padding: 6px 14px; scroll-snap-align: start; } .stat-cap { margin: 0 0 4px; font-size: 1rem; color: var(--text); font-weight: 500; } .stat-num { margin: 0 0 2px; font-size: 2.4rem; line-height: 1.2; font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; } .stat-lbl { margin: 0; font-size: 1.05rem; color: var(--text); font-weight: 500; } .slider-stats .slider-btn { display: none; } 
+
+ .slider-wrap { position: relative; } .slider-viewport { position: relative; } .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .slider-track::-webkit-scrollbar, .stats-grid::-webkit-scrollbar { display: none; } .slider-track>.widget { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; } .slider-btn { position: absolute; top: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; cursor: pointer; } .slider-prev { left: 0; } .slider-next { right: 0; } .slider-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; } .slider-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: var(--dot); cursor: pointer; transition: .25s; } .slider-dots button.active { width: 22px; background: var(--orange); } 
+
+.slider-notice {background: var(--grad-notice); padding: 30px 5%;}
+.notice-head {display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px;}
+.slider-notice .sec-title {margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--navy); line-height: 1.2;}
+.slider-notice .sec-title::after {content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; background: var(--orange);}
+.view-more {display: inline-block; padding: 10px 22px; border-radius: var(--radius); color: var(--white); font-weight: 600; font-size: 1rem; white-space: nowrap; background: var(--orange-d); box-shadow: var(--shadow-btn);}
+.view-more:hover {color: var(--white); filter: brightness(1.1);}
+.slider-notice .slider-viewport {padding: 0;}
+.slider-notice .slider-track {display: flex; flex-direction: row; flex-wrap: nowrap; gap: 18px; padding: 4px 0 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: auto; overscroll-behavior-x: contain;}
+.slider-notice .slider-track>.widget {display: flex; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always;}
+.slider-notice .slider-btn, .slider-notice .slider-dots {display: none;}
+.slider-track>.widget:nth-child(n) .notice-card {--c: var(--orange-d); --t: var(--orange-tint);}
+.notice-card {--c: var(--orange-d); --t: var(--orange-tint); flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 16px 24px 14px 24px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow);}
+.notice-card::before {display: none;}
+.notice-title {margin: 0 0 6px; font-size: 1.2rem; font-weight: 700; line-height: 1.35; color: var(--orange-d); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+.notice-desc {margin-bottom: 10px; text-align: left; font-size: .95rem; line-height: 1.5; color: var(--text-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+.notice-more {display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 9px; border-top: 1px dashed var(--orange); color: var(--orange-d); font-weight: 700; font-size: .95rem;}
+.notice-more::after {content: "\2192"; font-size: 1.15rem; line-height: 1; transition: transform .2s;}
+.notice-more:hover {color: var(--orange-d);}
+.notice-more:hover::after {transform: translateX(4px);}
+
+ .benefit-section .widget { margin: 0; } .ben { position: relative; overflow: hidden; min-height: 260px; display: flex; align-items: center; padding: 32px 4%; background: var(--grad-hero); } .ben-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; } .ben-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg,var(--hero-shade-1) 0%,var(--hero-shade-2) 60%,var(--hero-shade-3) 100%); } .ben-inner { position: relative; z-index: 2; width: 100%; max-width: 640px; color: var(--white); text-align: left; } .ben-stars { margin-bottom: 10px; font-size: 1.1rem; letter-spacing: 2px; line-height: 1; } .ben-title { margin: 0 0 12px; font-size: 1.45rem; font-weight: 700; line-height: 1.25; color: var(--white); } .ben-title::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 10px; border-radius: 2px; background: var(--orange); } .ben-desc { margin: 0 0 10px; font-size: .92rem; line-height: 1.6; color: var(--white-soft); } .ben-sub { margin: 0 0 18px; font-size: .92rem; line-height: 1.6; font-weight: 600; color: var(--white); } .ben-btn { display: inline-block; padding: 11px 22px; border-radius: var(--radius); background: var(--orange); color: var(--white); font-weight: 700; font-size: .95rem; box-shadow: var(--shadow-btn); transition: background .2s,transform .2s; } .ben-btn:hover { background: var(--orange-d); color: var(--white); transform: translateY(-2px); } 
+
+ .error { text-align: center; padding: 60px 5%; max-width: 700px; margin: 30px auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); } .error .e { font-size: 3rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; } .error .t { font-size: 1.3rem; font-weight: 700; color: var(--orange-d); } .error p { max-width: 480px; margin: 10px auto 0; color: var(--muted); } 
+
+ .psFooter .copy { text-align: center; padding: 16px 5%; font-size: .82rem; color: var(--muted); } .post-title, .post-title a { font-size: 1.2rem; } .blog-pager a { padding: 8px 14px; } 
+
+ .nJ.cookie { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 99; width: min(92%,540px); padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--orange); border-radius: var(--radius); box-shadow: var(--shadow-cookie); font-size: .88rem; } .nJ.cookie .ft { justify-content: flex-end; margin-top: 12px; } .nJ.cookie .acc { padding: 7px 24px; border-radius: var(--radius); background: var(--blue); color: var(--white); cursor: pointer; font-weight: 600; } .nJ.cookie .acc:hover { background: var(--blue-d); } 
+
+ 
+@media (min-width: 769px) { 
+.slider-notice .sec-title {font-size: 1.35rem;}
+.slider-notice .slider-track>.widget {flex: 0 0 calc((100% - 36px) / 3);}
+ .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 0; width: 100%; padding: 8px 25px; background: var(--yellow); color: var(--black); font-family: var(--font-topbar); font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--yellow-line); } .top-bar-left { display: flex; align-items: center; white-space: nowrap; } .top-bar-right a { display: flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--black); text-decoration: none; transition: opacity .2s ease; } .top-bar-right a:hover { opacity: .75; } 
+
+ .mainH { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 6px 5%; background: var(--surface); border-bottom: 3px solid var(--orange); } .main-head { flex: 1 1 auto; min-width: 0; text-align: left; } .main-head .widget, .main-head .Header { margin: 0; } .main-head .header-widget { text-align: left; } .main-head a.header-image-wrapper { display: inline-block; } .main-head img { display: block; width: auto; height: auto; max-height: 52px; max-width: 100%; margin: 0; } .main-head h1, .main-head h3, .main-head .title { font-size: 1.4rem; font-weight: 700; color: var(--navy); line-height: 1.2; } .main-head a { color: var(--navy); } .main-head .description { font-size: .82rem; color: var(--muted); } .head-icons { flex: 0 0 auto; margin-left: auto; } .head-icons h3 { display: none; } .head-icons ul { display: flex; align-items: center; gap: 4px; } .head-icons li a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 44px; padding: 6px 8px; font-size: 0; font-weight: 600; line-height: 1.1; color: var(--navy); border-radius: var(--radius); } .head-icons li a:hover { background: var(--bg); color: var(--orange-d); } .head-icons li a svg { width: 22px; height: 22px; display: block; } .head-icons li a.no-icon { font-size: 11px; } 
+
+ .search-head { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; display: none; align-items: center; padding: 6px 5%; background: var(--surface); } .mainH.search-open .search-head { display: flex; } .mainH.search-open .main-head, .mainH.search-open .head-icons { visibility: hidden; } .search-head .widget { width: 100%; margin: 0; } .search-head h3 { display: none; } .search-head form { display: flex; align-items: center; gap: 8px; width: 100%; } .search-head .search-input { flex: 1; display: flex; min-width: 0; border: 2px solid var(--blue); border-radius: var(--radius); overflow: hidden; background: var(--white); } .search-head input:not([type=submit]) { width: 100%; min-width: 0; padding: 8px 12px; border: 0; font-family: inherit; font-size: .95rem; color: var(--text); outline: none; background: var(--white); } .search-head input[type=submit] { padding: 9px 16px; border: 0; border-radius: var(--radius); background: var(--blue); color: var(--white); font-family: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; } .search-head input[type=submit]:hover { background: var(--blue-d); } .search-head .search-close { width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); color: var(--navy); font-size: 1.1rem; line-height: 1; cursor: pointer; } .search-head .search-close:hover { background: var(--orange); border-color: var(--orange); color: var(--white); } 
+
+ .menu-overlay { position: fixed; inset: 0; z-index: 998; background: var(--overlay); opacity: 0; visibility: hidden; transition: opacity .3s ease,visibility .3s ease; } body.menu-open .menu-overlay { opacity: 1; visibility: visible; } .menu-drawer { position: fixed; top: 0; left: 0; height: 100%; width: min(86%,340px); z-index: 999; display: flex; flex-direction: column; background: var(--surface); box-shadow: var(--shadow-drawer); transform: translateX(-100%); visibility: hidden; transition: transform .3s ease,visibility .3s ease; overflow-y: auto; } body.menu-open .menu-drawer { transform: translateX(0); visibility: visible; } .drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--navy); border-bottom: 3px solid var(--orange); color: var(--white); font-weight: 700; font-size: 1.05rem; } .drawer-close { width: 34px; height: 34px; border: 1px solid var(--white-line); border-radius: var(--radius); background: transparent; color: var(--white); font-size: 1.05rem; line-height: 1; cursor: pointer; } .drawer-close:hover { background: var(--orange); border-color: var(--orange); } .menu-drawer .widget>h3, .menu-drawer .widget>.title { display: none; } .menu-drawer .widget { margin: 0; } .menu-head ul { display: block; } .menu-head li a { display: block; padding: 13px 20px; color: var(--navy); font-weight: 600; font-size: .95rem; border-bottom: 1px solid var(--border); } .menu-head li a:hover { background: var(--bg); color: var(--orange-d); } .menu-auth { padding: 18px 18px 6px; } .auth-btns { display: flex; gap: 10px; } .auth-btns a { flex: 1; text-align: center; padding: 10px 12px; border-radius: var(--radius); font-weight: 700; font-size: .92rem; } .auth-btns .btn-login { background: var(--blue); color: var(--white); border: 2px solid var(--blue); } .auth-btns .btn-login:hover { background: var(--blue-d); border-color: var(--blue-d); color: var(--white); } .auth-btns .btn-register { background: var(--white); color: var(--orange-d); border: 2px solid var(--orange); } .auth-btns .btn-register:hover { background: var(--orange); color: var(--white); } .menu-help { margin-top: auto; padding: 14px 18px 22px; } .drawer-help { background: var(--yellow); border: 1px solid var(--yellow-line); border-radius: var(--radius); padding: 12px 14px; text-align: center; } .drawer-help .help-label { font-size: 12px; font-weight: 600; color: var(--black); margin-bottom: 2px; } .drawer-help a { display: inline-flex; align-items: center; gap: 6px; color: var(--black); font-weight: 700; font-size: 15px; } .drawer-help a:hover { opacity: .75; color: var(--black); } 
+
+ .main-widget { background: var(--surface); border-bottom: 1px solid var(--border); } .main-widget .widget { margin: 0; } .main-widget h3 { display: none; } .ticker { position: relative; overflow: hidden; height: 30px; display: flex; align-items: center; } .ticker-track { display: flex; width: max-content; animation: ticker-scroll 40s linear infinite; will-change: transform; } .ticker:hover .ticker-track { animation-play-state: paused; } .ticker-set { display: flex; flex: 0 0 auto; align-items: center; } .ticker-set li { flex: 0 0 auto; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--navy); line-height: 30px; } .ticker-set li::after { content: "\2022"; margin: 0 16px; color: var(--orange); } @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } } 
+
+ .hero-section h3 { display: none; } .hero-section .widget { margin: 0; } .hero { position: relative; overflow: hidden; min-height: 280px; display: flex; align-items: center; background: var(--grad-hero); } .hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; background-repeat: no-repeat; } .hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg,var(--hero-shade-1) 0%,var(--hero-shade-2) 55%,var(--hero-shade-3) 100%); } .hero-inner { position: relative; z-index: 2; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 30px 5%; } .hero-text { flex: 1 1 58%; min-width: 0; color: var(--white); text-align: left; } .hero-text h2 { font-size: clamp(1.25rem,4.6vw,2.6rem); font-weight: 700; line-height: 1.2; text-transform: uppercase; letter-spacing: .5px; color: var(--white); } .hero-text h2::after { content: ""; display: block; width: 70px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--orange); } .hero-text p { margin-top: 14px; max-width: 520px; font-size: clamp(.85rem,2.7vw,1.15rem); line-height: 1.6; color: var(--white-soft); } .hero-img { flex: 0 0 38%; max-width: 38%; text-align: right; } .hero-img img { display: inline-block; width: auto; max-width: 100%; max-height: 240px; filter: drop-shadow(0 8px 18px var(--shadow-img)); } 
+
+ .quick-links-section { padding: 30px 5% 6px; } .quick-links-section .widget { margin: 0; } .quick-links-section h3 { font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 18px; } .quick-links-section h3::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; background: var(--orange); } .ql-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; } .ql-links li { flex: 0 0 calc((100% - 28px) / 3); min-width: 0; } .ql-links li:last-child:nth-child(odd) { grid-column: auto; } .ql-links li a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; height: 100%; min-height: 128px; padding: 20px 12px 16px; text-align: center; background: var(--yellow); border-radius: 5px; color: var(--navy); font-weight: 600; font-size: .92rem; line-height: 1.35; transition: transform .2s,box-shadow .2s,color .2s; } .ql-links li a svg { flex: 0 0 auto; display: block; width: 52px; height: 52px; padding: 13px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); transition: background .2s,color .2s; } .ql-links li a:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); color: var(--orange-d); } .ql-links li a:hover svg { background: var(--orange); color: var(--white); } @media (min-width:1001px) { .ql-links li { flex: 0 0 calc((100% - 56px) / 5); } } 
+
+ .service-section { padding: 36px 5% 44px; background: var(--white); } .service-section .widget { margin: 0; } .service-section h3 { font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.25; margin: 0 0 20px; } .service-section h3::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; background: var(--orange); } .svc-links ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; counter-reset: svc; margin: 0; padding: 0; list-style: none; } .svc-links li { counter-increment: svc; margin: 0; padding: 0; } .svc-links li a { --c: var(--navy); --t: var(--navy-tint); position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; height: 100%; min-height: 150px; padding: 22px 64px 20px 22px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--navy); font-weight: 600; font-size: 1rem; line-height: 1.4; transition: transform .2s,border-color .2s,box-shadow .2s; } .svc-links li:nth-child(4n+2) a { --c: var(--orange-d); --t: var(--orange-tint); } .svc-links li:nth-child(4n+3) a { --c: var(--green); --t: var(--green-tint); } .svc-links li:nth-child(4n+4) a { --c: var(--blue); --t: var(--blue-tint); } .svc-links li a::before { content: counter(svc); flex: 0 0 52px; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--t); color: var(--white); font-family: var(--font-sail); font-size: 1.5rem; font-weight: 400; line-height: 1; } .svc-links li a::after { content: "\203A"; position: absolute; right: 18px; bottom: 18px; width: 34px; height: 34px; padding: 0 0 3px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--yellow); font-size: 1.4rem; line-height: 1; color: var(--c); transition: background .2s,color .2s; } @media (min-width:1001px) { .svc-links ul { grid-template-columns: repeat(3,minmax(0,1fr)); } } .svc-links li a:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: var(--shadow-lg); color: var(--navy); } .svc-links li a:hover::after { background: var(--c); color: var(--white); } .svc-links li a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } 
+
+ .slider-stats { background: var(--surface); padding: 30px 5% 26px; text-align: center; } .stats-section .widget { margin: 0; } .stats-section h3 { font-size: 1.7rem; font-weight: 700; color: var(--text); line-height: 1.25; margin-bottom: 22px; } .slider-stats .stats-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .stat-card { flex: 0 0 33.3333%; min-width: 0; padding: 6px 14px; scroll-snap-align: start; } .stat-card+.stat-card { border-left: 1px solid var(--border); } .stat-cap { margin: 0 0 4px; font-size: 1rem; color: var(--text); font-weight: 500; } .stat-num { margin: 0 0 2px; font-size: 2.7rem; line-height: 1.2; font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; } .stat-lbl { margin: 0; font-size: 1.05rem; color: var(--text); font-weight: 500; } .slider-stats .slider-btn { display: none; } 
+
+ .slider-wrap { position: relative; } .slider-viewport { position: relative; } .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .slider-track::-webkit-scrollbar, .stats-grid::-webkit-scrollbar { display: none; } .slider-track>.widget { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; } .slider-btn { position: absolute; top: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; cursor: pointer; } .slider-prev { left: 0; } .slider-next { right: 0; } .slider-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; } .slider-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: var(--dot); cursor: pointer; transition: .25s; } .slider-dots button.active { width: 22px; background: var(--orange); } 
+
+ .benefit-section .widget { margin: 0; } .ben { position: relative; overflow: hidden; min-height: 340px; display: flex; align-items: center; padding: 52px 5%; background: var(--grad-hero); } .ben-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; } .ben-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg,var(--hero-shade-1) 0%,var(--hero-shade-2) 60%,var(--hero-shade-3) 100%); } .ben-inner { position: relative; z-index: 2; width: 100%; max-width: 640px; color: var(--white); text-align: left; } .ben-stars { margin-bottom: 10px; font-size: 1.3rem; letter-spacing: 2px; line-height: 1; } .ben-title { margin: 0 0 12px; font-size: 2rem; font-weight: 700; line-height: 1.25; color: var(--white); } .ben-title::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 10px; border-radius: 2px; background: var(--orange); } .ben-desc { margin: 0 0 10px; font-size: 1.02rem; line-height: 1.6; color: var(--white-soft); } .ben-sub { margin: 0 0 18px; font-size: 1.02rem; line-height: 1.6; font-weight: 600; color: var(--white); } .ben-btn { display: inline-block; padding: 13px 28px; border-radius: var(--radius); background: var(--orange); color: var(--white); font-weight: 700; font-size: .95rem; box-shadow: var(--shadow-btn); transition: background .2s,transform .2s; } .ben-btn:hover { background: var(--orange-d); color: var(--white); transform: translateY(-2px); } 
+
+ .error { text-align: center; padding: 60px 5%; max-width: 700px; margin: 30px auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); } .error .e { font-size: 3rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; } .error .t { font-size: 1.3rem; font-weight: 700; color: var(--orange-d); } .error p { max-width: 480px; margin: 10px auto 0; color: var(--muted); } 
+
+ .psFooter .copy { text-align: center; padding: 16px 5%; font-size: .82rem; color: var(--muted); } .post-title, .post-title a { font-size: 1.2rem; } .blog-pager a { padding: 8px 14px; } 
+
+ .nJ.cookie { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 99; width: min(92%,540px); padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--orange); border-radius: var(--radius); box-shadow: var(--shadow-cookie); font-size: .88rem; } .nJ.cookie .ft { justify-content: flex-end; margin-top: 12px; } .nJ.cookie .acc { padding: 7px 24px; border-radius: var(--radius); background: var(--blue); color: var(--white); cursor: pointer; font-weight: 600; } .nJ.cookie .acc:hover { background: var(--blue-d); } } 
+
+.loc-section { padding: 0; background: var(--bg); }
+.loc-section .widget { margin: 0; }
+.psk-map-wrapper { --psk-primary: $(map.primary); --psk-primary-hover: $(map.primary.hover); --psk-card-bg: $(map.card.bg); --psk-text: $(map.text); --psk-muted: $(map.muted); --psk-border: $(map.border); position: relative; width: 100%; height: 195px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: $(map.bg); font-family: inherit; }
+.psk-map-wrapper * { box-sizing: border-box; }
+.psk-map-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; z-index: 1; filter: contrast(1.03); }
+.psk-map-tint { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: $(map.tint); z-index: 2; pointer-events: none; }
+.psk-card { position: relative; z-index: 3; width: calc(100% - 20px); max-width: 520px; background: var(--psk-card-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.75); padding: 10px 12px; box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+.psk-subtitle { font-size: 11px; line-height: 1.25; color: var(--psk-muted); margin: 0 0 6px; }
+.psk-input-group { display: flex; gap: 6px; width: 100%; }
+.psk-input { flex: 1; min-width: 0; height: 30px; padding: 0 8px; border: 1px solid var(--psk-border); font-family: inherit; font-size: 12px; color: var(--psk-text); background: #fff; outline: none; border-radius: 0; }
+.psk-input:focus { border-color: var(--psk-primary); }
+.psk-btn-search { height: 30px; padding: 0 12px; background: var(--psk-primary); color: #fff; border: 0; border-radius: 0; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.psk-btn-search:hover { background: var(--psk-primary-hover); }
+.psk-divider { display: flex; align-items: center; text-align: center; margin: 5px 0; color: $(map.divider); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+.psk-divider::before, .psk-divider::after { content: ""; flex: 1; border-bottom: 1px solid #d1d5db; }
+.psk-divider::before { margin-right: 8px; }
+.psk-divider::after { margin-left: 8px; }
+.psk-btn-location { width: 100%; height: 28px; display: flex; align-items: center; justify-content: center; gap: 5px; background: #111827; color: #fff; border: 0; border-radius: 0; font-family: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.psk-btn-location:hover { background: $(map.dark.hover); }
+.psk-status { margin-top: 3px; font-size: 10px; line-height: 1.2; color: #0f62fe; font-weight: 500; min-height: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.psk-toggle-bar { position: absolute; top: 8px; right: 8px; z-index: 4; display: none; }
+.psk-btn-reset { background: $(map.text); color: #fff; border: 0; padding: 5px 10px; font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+@media (min-width: 768px) {
+  .psk-map-wrapper { height: 225px; justify-content: flex-start; padding-left: 5%; }
+  .psk-card { max-width: 440px; padding: 12px 16px; }
+  .psk-subtitle { font-size: 12px; }
+}
+
+.menu-drawer .drawer-top { position: absolute; top: 0; right: 0; z-index: 3; padding: 11px 14px; background: transparent; border: 0; }
+.menu-drawer .menu-head h3, .menu-drawer .menu-head .title { display: block; margin: 0; padding: 18px 60px 14px 18px; background: var(--navy); border-bottom: 3px solid var(--orange); color: var(--white); font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+
+.loc-section .widget > h3, .loc-section .widget > .title { margin: 0; padding: 22px 4% 14px; background: var(--bg); font-size: 1.15rem; font-weight: 700; color: var(--navy); line-height: 1.25; }
+.loc-section .widget > h3::after, .loc-section .widget > .title::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; background: var(--orange); }
+@media (min-width: 769px) { .loc-section .widget > h3, .loc-section .widget > .title { padding: 30px 5% 18px; font-size: 1.35rem; } }
+
+.app-section { padding: 26px 4% 30px; background: var(--white); }
+.app-section .widget { margin: 0; }
+.app-section h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); line-height: 1.25; margin: 0 0 18px; }
+.app-section h3::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; background: var(--orange); }
+.app { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "phone phone" "c1 c2"; gap: 22px 14px; align-items: start; justify-items: center; padding: 10px 0; background: none; border: 0; }
+.app-phone { grid-area: phone; position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 340px; padding: 20px 0; }
+.app-phone::before { content: ""; position: absolute; top: 50%; left: 50%; width: 270px; height: 270px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--navy); opacity: .9; animation: app-pulse 2.6s ease-out infinite; }
+.app-phone::after { content: ""; position: absolute; top: 50%; left: 50%; width: 320px; height: 320px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px dashed var(--orange); animation: app-ring-spin 18s linear infinite; pointer-events: none; }
+.app-mobile { position: relative; z-index: 1; display: block; width: 100%; max-width: 200px; height: auto; max-height: 250px; object-fit: contain; filter: drop-shadow(0 12px 18px var(--shadow-img)); animation: app-float 3.6s ease-in-out infinite; }
+@keyframes app-ring-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes app-pulse { 0% { box-shadow: 0 0 0 0 rgba(244, 121, 32, .45); } 70% { box-shadow: 0 0 0 38px rgba(244, 121, 32, 0); } 100% { box-shadow: 0 0 0 0 rgba(244, 121, 32, 0); } }
+@keyframes app-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .app-phone::before, .app-phone::after, .app-mobile { animation: none; } }
+.app > .app-card:nth-of-type(1) { grid-area: c1; }
+.app > .app-card:nth-of-type(2) { grid-area: c2; }
+.app-card { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; padding: 0; text-align: center; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.app-qr { display: block; width: 100%; max-width: 80px; height: auto; padding: 0; background: none; border: 0; border-radius: 0; transition: transform .25s; }
+.app-card:hover .app-qr { transform: scale(1.06); }
+.app-ph { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 150px; aspect-ratio: 1/1; border: 2px dashed var(--dot); color: var(--muted); font-weight: 700; background: none; }
+.app-ph.phone { width: 150px; max-width: none; height: 260px; aspect-ratio: auto; border-color: var(--orange); color: var(--navy); position: relative; z-index: 1; }
+.app-name { display: block; font-size: .9rem; font-weight: 700; line-height: 1.4; text-align: center; color: var(--navy); }
+.app-name::after { content: "Scan QR to download \203A"; display: block; margin-top: 4px; font-size: .7rem; font-weight: 600; color: var(--orange-d); }
+.app-name:hover { color: var(--orange-d); }
+@media (min-width: 769px) {
+  .app-section { padding: 40px 5% 48px; }
+  .app-section h3 { font-size: 1.35rem; margin-bottom: 22px; }
+  .app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "phone c1 c2"; gap: 36px; align-items: center; padding: 0; }
+  .app-phone::before { width: 280px; height: 280px; }
+  .app-phone::after { width: 330px; height: 330px; }
+  .app-mobile { max-width: 100%; max-height: 240px; }
+  .app-qr, .app-ph { max-width: 80px; }
+  .app-name { font-size: 1.1rem; }
+  .app-name::after { font-size: .8rem; }
+}
+
+.psFooter { position: relative; overflow: hidden; background: var(--grad-hero); color: var(--white-soft); border-top: 4px solid var(--orange); }
+.psFooter .foot-bg-wrap, .psFooter .foot-bg-wrap .widget, .psFooter .foot-bg-wrap .widget-content { margin: 0; padding: 0; }
+.psFooter .foot-bg-wrap { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; }
+.psFooter .foot-bg-wrap h3, .psFooter .foot-bg-wrap .title { display: none; }
+.psFooter .foot-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; }
+.psFooter .foot-bg-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg,var(--hero-shade-1) 0%,var(--hero-shade-2) 55%,var(--hero-shade-3) 100%); }
+.psFooter .foot-row { position: relative; z-index: 2; }
+.psFooter .foot-row { display: grid; grid-template-columns: 1fr; gap: 24px 32px; padding: 30px 5% 18px; }
+.psFooter .footer-links { display: contents; }
+.psFooter .footer-links .widget { display: contents; }
+.psFooter .fcol h3, .psFooter .fcol .title { margin: 0 0 12px; font-size: 1.05rem; font-weight: 700; color: var(--white); line-height: 1.3; }
+.psFooter .fcol h3::after, .psFooter .fcol .title::after { content: ""; display: block; width: 40px; height: 3px; margin-top: 7px; background: var(--orange); }
+.psFooter .fcol li { padding: 5px 0; }
+.psFooter .fcol li a { display: inline; padding: 0; font-size: .9rem; color: var(--white-soft); }
+.psFooter .fcol li a:hover { color: var(--orange); }
+.psFooter .fcol .social { display: flex; flex-wrap: wrap; gap: 18px; }
+.psFooter .fcol .social li { padding: 0; }
+.psFooter .fcol .social li a { display: inline-flex; align-items: center; padding: 4px; border: 0; background: none; }
+.psFooter .fcol .social li a i { font-size: 1.5rem; line-height: 1; }
+.psFooter .fcol .social li a:hover { background: none; color: var(--orange); }
+.psFooter .fcall { font-size: 1.3rem; font-weight: 700; color: var(--white); }
+.psFooter .fmsg, .psFooter .fcopy { grid-column: 1 / -1; text-align: center; font-size: .85rem; color: var(--white-soft); }
+.psFooter .fmsg { padding-top: 14px; border-top: 1px solid var(--white-line); }
+.psFooter .fmsg .widget-content, .psFooter .fcopy .widget-content { margin: 0; }
+.psFooter .fmsg h3, .psFooter .fmsg .title, .psFooter .fcopy h3, .psFooter .fcopy .title { display: none; }
+.psFooter .fcopy { margin-top: -10px; }
+.psFooter .fmsg a, .psFooter .fcopy a { color: var(--white-soft); }
+.psFooter .fmsg a:hover, .psFooter .fcopy a:hover { color: var(--orange); }
+.benefit-section .ben { justify-content: center; text-align: center; }
+.benefit-section .ben-inner { margin: 0 auto; text-align: center; }
+.benefit-section .ben-title::after { margin-left: auto; margin-right: auto; }
+.benefit-section .ben-desc, .benefit-section .ben-sub { margin-left: auto; margin-right: auto; }
+.benefit-section .ben-btn { background: var(--white); color: var(--navy); }
+.benefit-section .ben-btn:hover { background: var(--orange); color: var(--white); }
+@media (min-width: 769px) {
+  .psFooter .foot-row { grid-template-columns: 2fr 1fr 1fr 1.3fr; grid-template-areas: "ext legal help connect" "ext legal help call" "msg msg msg msg" "copy copy copy copy"; padding: 40px 5% 20px; }
+  .psFooter .fcol-ext { grid-area: ext; }
+  .psFooter .fcol-ext ul { columns: 2; column-gap: 24px; }
+  .psFooter .fcol-legal { grid-area: legal; }
+  .psFooter .fcol-help { grid-area: help; }
+  .psFooter .fcol-connect { grid-area: connect; }
+  .psFooter .fcol-call { grid-area: call; }
+  .psFooter .fmsg { grid-area: msg; }
+  .psFooter .fcopy { grid-area: copy; }
+}
+
+.L-div { display: block; }
+
+.hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; width: 100%; min-width: 0; }
+.hdr-row .widget, .drawer-body .widget { display: contents; }
+.search-head .widget-content { width: 100%; }
+
+.drawer-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+.main-blog-wrap { max-width: 900px; margin: 24px auto; padding: 0 4%; }
+.main-blog .post { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 20px; margin-bottom: 18px; }
+.main-blog .post-title { color: var(--navy); margin-bottom: 10px; }
+.main-blog .post-body { line-height: 1.7; overflow-wrap: anywhere; }
+.main-blog .post-body img { max-width: 100%; height: auto; }
+.main-blog .post-footer, .main-blog .post-timestamp { color: var(--muted); font-size: .85rem; }
+.main-blog .blog-pager { display: flex; justify-content: space-between; gap: 5px; margin: 18px 0; }
+.main-blog .blog-pager a { background: var(--blue); color: var(--white); border-radius: var(--radius); }
+
+.sidebar-section .widget { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px; }
+.sidebar-section .widget > h3, .sidebar-section .widget > .title { color: var(--navy); font-size: 1.05rem; margin-bottom: 10px; }
+.sidebar-section { padding: 0 4%; }
+@media (min-width: 769px) {
+  .L-div.blog-row { display: grid; grid-template-columns: 7fr 3fr; gap: 10px; max-width: 1200px; margin: 24px auto; padding: 0 4%; align-items: start; }
+  .L-div.blog-row .main-blog-wrap { max-width: none; margin: 0; padding: 0; }
+  .L-div.blog-row .sidebar-section { padding: 0; }
+}
+]]></b:skin>
+</b:if>
+
+    <b:if cond='data:view.isLayoutMode'>
+      <b:template-skin><![CDATA[
+body#layout .menu-overlay, body#layout .drawer-close { display: none !important; }
+body#layout { max-width: 900px; min-width: 0; width: 100%; margin-left: auto; margin-right: auto; padding: 65px 10px 20px; box-sizing: border-box; position: relative; }
+body#layout::before { content: 'PrimeX Create Theme'; position: absolute; top: 16px; right: 20px; z-index: 9999; padding: 7px 16px; border-radius: 50px; background: transparent; border: 2px solid #12355b; color: #12355b; font: 700 13px/1 Arial, sans-serif; letter-spacing: 0.3px; }
+body#layout .section { margin: 0 0 5px 0 !important; padding: 8px; border-radius: 2px; box-sizing: border-box; }
+body#layout .widget { border-radius: 6px; }
+body#layout .drawer-top { display: none !important; }
+
+body#layout .L-div { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; justify-content: flex-start !important; align-items: flex-start !important; width: 100% !important; margin: 0 0 5px 0 !important; padding: 0 !important; box-sizing: border-box !important; }
+body#layout .L-div > header,
+body#layout #hero-section,
+body#layout #service-section,
+body#layout #benefit-section,
+body#layout #error-404,
+body#layout #footer-left,
+body#layout #footer-right,
+body#layout #footer-bg,
+body#layout .L-div > aside,
+body#layout #quick-links-section,
+body#layout .slider-stats,
+body#layout #loc-section,
+body#layout #cookie-consent { width: 49.75% !important; flex-grow: 0 !important; flex-shrink: 0 !important; min-width: 0 !important; float: none !important; box-sizing: border-box !important; }
+body#layout .L-div > header,
+body#layout #hero-section,
+body#layout #service-section,
+body#layout #benefit-section,
+body#layout #error-404,
+body#layout #footer-left { margin: 0 !important; }
+body#layout .L-div > aside,
+body#layout #footer-right,
+body#layout #quick-links-section,
+body#layout .slider-stats,
+body#layout #loc-section,
+body#layout #cookie-consent { margin: 0 0 0 1% !important; }
+body#layout #app-section { width: 100% !important; margin: 0 !important; flex-grow: 0 !important; float: none !important; box-sizing: border-box !important; }
+
+body#layout .main-blog-wrap { width: 65% !important; margin: 0 !important; flex-grow: 0 !important; flex-shrink: 0 !important; min-width: 0 !important; float: none !important; box-sizing: border-box !important; }
+body#layout #sidebar { width: 35% !important; margin: 0 0 0 1% !important; flex-grow: 0 !important; flex-shrink: 0 !important; min-width: 0 !important; float: none !important; box-sizing: border-box !important; }
+body#layout .L-div > header .section, body#layout .L-div > aside .section, body#layout .main-blog-wrap .section, body#layout .slider-stats .section { float: none !important; width: auto !important; margin: 0 !important; }
+]]></b:template-skin>
+    </b:if>
+  </head>
+
+  <body>
+    
+    <b:section class='top-bar-section' id='top-bar-section' name='TOP BAR' showaddelement='false'>
+      <b:widget id='Text1' locked='true' title='Top Bar' type='Text' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>National Call Centre : 1800 - 258 - 1800</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+      <div class='top-bar'>
+        <div class='top-bar-left' id='live-datetime'>Loading...</div>
+        <div class='top-bar-right'>
+          <a href='tel:18002581800'>
+            <svg aria-hidden='true' height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z' fill='currentColor'/></svg>
+            <span><data:content/></span>
+          </a>
+        </div>
+      </div>
+
+      <script>
+      //<![CDATA[
+      function updateDateTime() {
+        const now = new Date();
+        const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+        const dayName = days[now.getDay()];
+        const monthName = months[now.getMonth()];
+        const date = String(now.getDate()).padStart(2, '0');
+        const year = now.getFullYear();
+
+        let hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+        const formattedHours = String(hours).padStart(2, '0');
+
+        const el = document.getElementById('live-datetime');
+        if (el) {
+          el.textContent = dayName + ', ' + monthName + ' ' + date + ', ' + year + ' | ' + formattedHours + ':' + minutes + ':' + seconds + ' ' + ampm;
+        }
+      }
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+      //]]>
+      </script>
+    </b:includable>
+      </b:widget>
+    </b:section>
+
+    <div class='L-div'>
+    <header class='mainH' id='mainH'>
+      <b:section class='hdr-row' id='main-head' maxwidgets='3' name='MAIN HEAD' showaddelement='false'>
+        <b:widget id='Header1' locked='true' title='Passport Seva (Header)' type='Header' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEYDtV7AGlM73pDNv2hh0lldJD2NUEQQNor3mlVKMaipIz1RSZ8liCiZaQOXxbKi7nVi7juEuOppXFfJManqeqf2nbwWOr1KLVUcfqYqNXQkklxboN2eFB88q0BjoGlZv-Q2P0sJJHSMxEGfng4adbnby55g2KmZ-napUCa6HI1yIzfYncDYzaQfCVQx6Y/s805/Screenshot_2026_1123_212902-removebg-preview.png</b:widget-setting>
+            <b:widget-setting name='displayHeight'>310</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='useImage'>true</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>REPLACE</b:widget-setting>
+            <b:widget-setting name='displayWidth'>805</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+<div class='main-head'>
+    <div class='header-widget'>
+      <b:include cond='data:imagePlacement in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}' name='image'/>
+      <b:include cond='data:imagePlacement not in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}' name='title'/>
+      <b:include cond='data:imagePlacement != &quot;REPLACE&quot;' name='description'/>
+      <b:include cond='data:shrinkToFit and data:imagePlacement != &quot;BEHIND&quot;' name='shrinkToFitStyle'/>
+    </div>
+    <b:include cond='data:imagePlacement == &quot;BEHIND&quot;' name='behindImageStyle'/>
+  </div>
+</b:includable>
+          <b:includable id='behindImageStyle'>
+    <b:if cond='data:sourceUrl'>
+      <b:include cond='data:this.image' data='{                    image: data:this.image,                    selector: &quot;.header-widget&quot;                  }' name='responsiveImageStyle'/>
+      <b:with value='data:shrinkToFit ? &quot;100%&quot; : &quot;cover&quot;' var='backgroundSize'>
+      <style type='text/css'>
+        .header-widget {
+          background-position: <data:blog.locale.languageAlignment/>;
+          background-repeat: no-repeat;
+          background-size: <data:backgroundSize/>;
+        }
+      </style>
+      </b:with>
+    </b:if>
+  </b:includable>
+          <b:includable id='description'>
+    <p>
+      <data:this.description/>
+    </p>
+  </b:includable>
+          <b:includable id='image'>
+    <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>
+      <b:with value='data:shrinkToFit ? &quot;header-widget-img-shrink-to-fit&quot;: &quot;&quot;' var='imageClass'>
+      <b:include data='{                                                 image: data:image,                                                 imageClass: data:imageClass,                                                 altText: data:blog.title.escaped,                                                 originalWidth: data:width,                                                 originalHeight: data:height                                               }' name='responsiveImage'/>
+      </b:with>
+    </a>
+  </b:includable>
+          <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .header-widget-img-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+          <b:includable id='title'>
+    <h1>
+      <b:tag cond='data:view.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+        <data:title/>
+      </b:tag>
+    </h1>
+  </b:includable>
+        </b:widget>
+        <b:widget id='LinkList1' locked='true' title='Icons' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='shownum'>4</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='text-1'><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">   <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/> </svg> Menu]]></b:widget-setting>
+            <b:widget-setting name='link-1'>/menu</b:widget-setting>
+            <b:widget-setting name='text-0'><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">   <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/> </svg> Search]]></b:widget-setting>
+            <b:widget-setting name='link-0'>/search</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='head-icons'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</div>
+</b:includable>
+          <b:includable id='content'>
+ <div class='widget-content'>
+   <ul>
+     <b:loop values='data:links' var='link'>
+       <li><a expr:href='data:link.target'><data:link.name/></a></li>
+     </b:loop>
+   </ul>
+ </div>
+</b:includable>
+        </b:widget>
+        <b:widget id='BlogSearch1' locked='true' title='e.g. Typography' type='BlogSearch' version='2' visible='true'>
+          <b:includable id='main'>
+<div class='search-head'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</div>
+</b:includable>
+          <b:includable id='content'>
+  <div class='widget-content' role='search'>
+    <b:include name='searchForm'/>
+  </div>
+</b:includable>
+          <b:includable id='searchForm'>
+  <form expr:action='data:blog.searchUrl'>
+    <b:attr cond='not data:view.isPreview' name='target' value='_top'/>
+    <b:include name='urlParamsAsFormInput'/>
+    <div class='search-input'>
+      <input autocomplete='off' expr:aria-label='data:messages.searchThisBlog' expr:placeholder='data:messages.searchThisBlog' expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;' name='q'/>
+    </div>
+    <b:include name='searchSubmit'/>
+    <button aria-label='Close search' class='search-close' type='button'>&#10005;</button>
+  </form>
+</b:includable>
+          <b:includable id='searchSubmit'>
+  <input class='search-action' expr:value='data:messages.search.escaped' type='submit'/>
+</b:includable>
+        </b:widget>
+      </b:section>
+    </header>
+
+    <div class='menu-overlay' id='menu-overlay'/>
+    <aside aria-hidden='true' class='menu-drawer' id='menu-drawer'>
+
+      <div class='drawer-top'>
+        <button aria-label='Close menu' class='drawer-close' id='drawer-close' type='button'>&#10005;</button>
+      </div>
+
+      <b:section class='drawer-body' id='menu-head' maxwidgets='3' name='MENU HEAD' showaddelement='false'>
+        <b:widget id='LinkList2' locked='true' title='Menu' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='shownum'>4</b:widget-setting>
+            <b:widget-setting name='link-3'>/p/privacy-policy.html</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='text-1'>About</b:widget-setting>
+            <b:widget-setting name='link-1'>/p/about.html</b:widget-setting>
+            <b:widget-setting name='text-0'>Home</b:widget-setting>
+            <b:widget-setting name='link-2'>/p/contact.html</b:widget-setting>
+            <b:widget-setting name='text-3'>Privacy Policy</b:widget-setting>
+            <b:widget-setting name='link-0'>/</b:widget-setting>
+            <b:widget-setting name='text-2'>Contact</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='menu-head'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</div>
+</b:includable>
+          <b:includable id='content'>
+ <div class='widget-content'>
+   <ul>
+     <b:loop values='data:links' var='link'>
+       <li><a expr:href='data:link.target'><data:link.name/></a></li>
+     </b:loop>
+   </ul>
+ </div>
+</b:includable>
+        </b:widget>
+        <b:widget id='LinkList3' locked='true' title='Login Register' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='shownum'>2</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='text-1'>Register</b:widget-setting>
+            <b:widget-setting name='link-1'>#</b:widget-setting>
+            <b:widget-setting name='text-0'>Login</b:widget-setting>
+            <b:widget-setting name='link-0'>#</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='menu-auth'>
+  <b:include name='content'/>
+</div>
+</b:includable>
+          <b:includable id='content'>
+ <div class='widget-content auth-btns'>
+   <b:loop index='i' values='data:links' var='link'>
+     <a expr:class='data:i == 0 ? &quot;btn-login&quot; : &quot;btn-register&quot;' expr:href='data:link.target'><data:link.name/></a>
+   </b:loop>
+ </div>
+</b:includable>
+        </b:widget>
+        <b:widget id='Text2' locked='true' title='National Call Centre' type='Text' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='content'>1800 - 258 - 1800</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='menu-help'>
+      <div class='drawer-help'>
+        <div class='help-label'><data:title/></div>
+        <a href='tel:18002581800'>
+          <svg aria-hidden='true' height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z' fill='currentColor'/></svg>
+          <span><data:content/></span>
+        </a>
+      </div>
+    </div>
+</b:includable>
+        </b:widget>
+      </b:section>
+
+    </aside>
+    </div>
+
+    <b:section class='main-widget' id='main-widget' name='TICKER' showaddelement='false'>
+      <b:widget id='TextList2' locked='true' title='Take me back' type='TextList' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='shownum'/>
+          <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          <b:widget-setting name='item-2'><![CDATA[We can't seem to find the page you are looking for, we'll fix that soon but for now you can return to the home page]]></b:widget-setting>
+          <b:widget-setting name='item-1'>Or just iske piche  ye &#8226; jesa add ho kar Dusra News</b:widget-setting>
+          <b:widget-setting name='item-0'>Trending News jese scroll hoga </b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+        <b:includable id='content'>
+ <div class='widget-content ticker' id='news-ticker'>
+   <div class='ticker-track'>
+     <ul class='ticker-set'>
+       <b:loop values='data:items' var='item'>
+         <li><data:item/></li>
+       </b:loop>
+     </ul>
+     <ul aria-hidden='true' class='ticker-set'>
+       <b:loop values='data:items' var='item'>
+         <li><data:item/></li>
+       </b:loop>
+     </ul>
+   </div>
+ </div>
+</b:includable>
+      </b:widget>
+    </b:section>
+
+    <b:if cond='data:view.isHomepage or data:view.isLayoutMode'>
+    <div class='L-div'>
+    <b:section class='hero-section' id='hero-section' maxwidgets='1' name='HERO' showaddelement='false'>
+      <b:widget id='LinkList4' locked='true' title='Hero' type='LinkList' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='shownum'>4</b:widget-setting>
+          <b:widget-setting name='link-3'>#</b:widget-setting>
+          <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          <b:widget-setting name='text-1'>Passport Image (image 2)</b:widget-setting>
+          <b:widget-setting name='link-1'>#</b:widget-setting>
+          <b:widget-setting name='text-0'>Background Image (image 1)</b:widget-setting>
+          <b:widget-setting name='link-2'>#</b:widget-setting>
+          <b:widget-setting name='text-3'>Delivering Passport services to citizens in a timely, accessible and reliable manner</b:widget-setting>
+          <b:widget-setting name='link-0'>#</b:widget-setting>
+          <b:widget-setting name='text-2'>WELCOME TO PASSPORT SEVA</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <b:include name='content'/>
+</b:includable>
+        <b:includable id='content'>
+ <div class='widget-content hero'>
+
+   <b:loop index='i' values='data:links' var='link'>
+     <b:if cond='data:i == 0 and data:link.target != &quot;#&quot;'>
+       <div class='hero-bg' expr:style='&quot;background-image:url(&quot; + data:link.target + &quot;)&quot;'/>
+     </b:if>
+   </b:loop>
+   <div class='hero-overlay'/>
+
+   <div class='hero-inner'>
+     <div class='hero-text'>
+       <b:loop index='i' values='data:links' var='link'>
+         <b:if cond='data:i == 2'>
+           <h2><data:link.name/></h2>
+         <b:elseif cond='data:i == 3'/>
+           <p><data:link.name/></p>
+         </b:if>
+       </b:loop>
+     </div>
+
+     <b:loop index='i' values='data:links' var='link'>
+       <b:if cond='data:i == 1 and data:link.target != &quot;#&quot;'>
+         <div class='hero-img'>
+           <img alt='Passport' expr:src='data:link.target' loading='lazy'/>
+         </div>
+       </b:if>
+     </b:loop>
+   </div>
+
+ </div>
+</b:includable>
+      </b:widget>
+    </b:section>
+
+    <b:section class='quick-links-section' id='quick-links-section' maxwidgets='1' name='QUICK LINKS' showaddelement='false'>
+      <b:widget id='LinkList5' locked='true' title='Quick Links' type='LinkList' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='shownum'>5</b:widget-setting>
+          <b:widget-setting name='link-3'>#</b:widget-setting>
+          <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          <b:widget-setting name='link-4'>#</b:widget-setting>
+          <b:widget-setting name='text-1'><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg> <span>Check Appointment Availability</span>]]></b:widget-setting>
+          <b:widget-setting name='link-1'>#</b:widget-setting>
+          <b:widget-setting name='text-0'><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg> <span>Apply For Passport</span>]]></b:widget-setting>
+          <b:widget-setting name='link-2'>#</b:widget-setting>
+          <b:widget-setting name='text-3'><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span>Register Feedback / Grievance</span>]]></b:widget-setting>
+          <b:widget-setting name='link-0'>#</b:widget-setting>
+          <b:widget-setting name='text-2'><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Track Passport Application</span>]]></b:widget-setting>
+          <b:widget-setting name='text-4'><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> <span>Know About Our Miscellaneous Service</span>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+        <b:includable id='content'>
+ <div class='widget-content ql-links'>
+   <ul>
+     <b:loop values='data:links' var='link'>
+       <li><a expr:href='data:link.target'><data:link.name/></a></li>
+     </b:loop>
+   </ul>
+ </div>
+</b:includable>
+      </b:widget>
+    </b:section>
+    </div>
+
+    <div class='L-div'>
+    <b:section class='service-section' id='service-section' maxwidgets='1' name='SERVICE' showaddelement='false'>
+      <b:widget id='LinkList6' locked='true' title='Know About Our Service' type='LinkList' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='text-9'>Global Entry Program (GEP) Verification</b:widget-setting>
+          <b:widget-setting name='link-9'>#</b:widget-setting>
+          <b:widget-setting name='text-8'>Apply for Passport Indian Missions (Embassy / High Commission) or Posts (Consulate Generals) abroad</b:widget-setting>
+          <b:widget-setting name='link-7'>#</b:widget-setting>
+          <b:widget-setting name='link-8'>#</b:widget-setting>
+          <b:widget-setting name='link-5'>#</b:widget-setting>
+          <b:widget-setting name='link-6'>#</b:widget-setting>
+          <b:widget-setting name='link-3'>#</b:widget-setting>
+          <b:widget-setting name='link-4'>#</b:widget-setting>
+          <b:widget-setting name='text-1'>Tatkaal Passport</b:widget-setting>
+          <b:widget-setting name='text-0'>Fresh / Re-issue Ordinary Passport</b:widget-setting>
+          <b:widget-setting name='text-3'>Police Clearance Certificate</b:widget-setting>
+          <b:widget-setting name='text-2'>Diplomatic / Official Passport</b:widget-setting>
+          <b:widget-setting name='text-5'>Line of Control (LoC) Permit</b:widget-setting>
+          <b:widget-setting name='text-4'>Identity Certificate (IC) / Passport Surrender Certificate (SC)</b:widget-setting>
+          <b:widget-setting name='text-7'>Annexures and Affidavits</b:widget-setting>
+          <b:widget-setting name='text-6'>Passport Act and Rules</b:widget-setting>
+          <b:widget-setting name='shownum'>6</b:widget-setting>
+          <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          <b:widget-setting name='link-1'>#</b:widget-setting>
+          <b:widget-setting name='link-2'>#</b:widget-setting>
+          <b:widget-setting name='link-0'>#</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+        <b:includable id='content'>
+ <div class='widget-content svc-links'>
+   <ul>
+     <b:loop values='data:links' var='link'>
+       <li><a expr:href='data:link.target'><data:link.name/></a></li>
+     </b:loop>
+   </ul>
+ </div>
+</b:includable>
+      </b:widget>
+    </b:section>
+
+    <div data-interval='4000' data-slide='.stat-card' data-slider='1' data-track='.stats-grid' expr:class='data:view.isLayoutMode ? &quot;slider-wrap slider-stats is-layout&quot; : &quot;slider-wrap slider-stats&quot;'>
+    <b:section class='stats-section' id='stats-section' maxwidgets='1' name='STATISTICS' showaddelement='false'>
+      <b:widget id='HTML1' locked='true' title='Statistics From Year 2025' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<div class="stats-grid">
+<div class="stat-card">
+  <p class="stat-cap">Passports &amp; Other Services Rendered</p>
+  <p class="stat-num" data-count="14043475">1,40,43,475</p>
+  <p class="stat-lbl">India</p>
+</div>
+<div class="stat-card">
+  <p class="stat-cap">Passports &amp; Other Services Rendered</p>
+  <p class="stat-num" data-count="1893055">18,93,055</p>
+  <p class="stat-lbl">Abroad</p>
+</div>
+<div class="stat-card">
+  <p class="stat-cap">Passports &amp; Other Services Rendered</p>
+  <p class="stat-num" data-count="15936530">1,59,36,530</p>
+  <p class="stat-lbl">Total</p>
+</div>
+</div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <div class='widget-content'><data:content/></div>
+</b:includable>
+      </b:widget>
+    </b:section>
+    </div>
+    </div>
+
+    <div data-interval='5000' data-slider='1' expr:class='data:view.isLayoutMode ? &quot;slider-wrap slider-notice is-layout&quot; : &quot;slider-wrap slider-notice&quot;'>
+    <div class='notice-head'>
+      <h3 class='sec-title'>Public Notice</h3>
+      <a class='view-more' href='#'>View More</a>
+    </div>
+    <b:section class='slider-track' id='notice-section' maxwidgets='4' name='NOTICE' showaddelement='false'>
+      <b:widget id='Image1' locked='true' title='E-Notice Inviting Tender' type='Image' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='displayUrl'>#</b:widget-setting>
+          <b:widget-setting name='displayHeight'>600</b:widget-setting>
+          <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+          <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+          <b:widget-setting name='displayWidth'>800</b:widget-setting>
+          <b:widget-setting name='link'>#</b:widget-setting>
+          <b:widget-setting name='caption'><![CDATA[E-Notice Inviting Tender For Collection, Packaging & Airfreight Consignment (Desk-to-Desk) Of Printed Passport Booklets from CIPPS, PSP Division, Ministry Of External Affairs, Patiala House Annexe To Indian Missions abroad.]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <div class='notice-card'>
+    <h4 class='notice-title'><data:title/></h4>
+    <div class='notice-desc'><data:caption/></div>
+    <b:if cond='data:link != &quot;&quot;'><a class='notice-more' expr:href='data:link'>Know More</a></b:if>
+  </div>
+</b:includable>
+        <b:includable id='content'>
+  <div class='widget-content'>
+    <b:tag cond='data:link' expr:href='data:link' name='a'>
+      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+        <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+        <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+        <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+        <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+      </img>
+    </b:tag>
+    <br/>
+    <b:if cond='data:caption'>
+      <span class='caption'><data:caption/></span>
+    </b:if>
+  </div>
+</b:includable>
+        <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .image-widget-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+      </b:widget>
+      <b:widget id='Image2' locked='true' title='Public Notice 2' type='Image' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='displayUrl'>#</b:widget-setting>
+          <b:widget-setting name='displayHeight'>600</b:widget-setting>
+          <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+          <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+          <b:widget-setting name='displayWidth'>800</b:widget-setting>
+          <b:widget-setting name='link'>#</b:widget-setting>
+          <b:widget-setting name='caption'>Yahan notice ka description likho. Lamba text hone par card ke andar scroll hoga.</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <div class='notice-card'>
+    <h4 class='notice-title'><data:title/></h4>
+    <div class='notice-desc'><data:caption/></div>
+    <b:if cond='data:link != &quot;&quot;'><a class='notice-more' expr:href='data:link'>Know More</a></b:if>
+  </div>
+</b:includable>
+        <b:includable id='content'>
+  <div class='widget-content'>
+    <b:tag cond='data:link' expr:href='data:link' name='a'>
+      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+        <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+        <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+        <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+        <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+      </img>
+    </b:tag>
+    <br/>
+    <b:if cond='data:caption'>
+      <span class='caption'><data:caption/></span>
+    </b:if>
+  </div>
+</b:includable>
+        <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .image-widget-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+      </b:widget>
+      <b:widget id='Image3' locked='true' title='Public Notice 3' type='Image' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='displayUrl'>#</b:widget-setting>
+          <b:widget-setting name='displayHeight'>600</b:widget-setting>
+          <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+          <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+          <b:widget-setting name='displayWidth'>800</b:widget-setting>
+          <b:widget-setting name='link'>#</b:widget-setting>
+          <b:widget-setting name='caption'>Yahan notice ka description likho. Lamba text hone par card ke andar scroll hoga.</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <div class='notice-card'>
+    <h4 class='notice-title'><data:title/></h4>
+    <div class='notice-desc'><data:caption/></div>
+    <b:if cond='data:link != &quot;&quot;'><a class='notice-more' expr:href='data:link'>Know More</a></b:if>
+  </div>
+</b:includable>
+        <b:includable id='content'>
+  <div class='widget-content'>
+    <b:tag cond='data:link' expr:href='data:link' name='a'>
+      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+        <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+        <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+        <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+        <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+      </img>
+    </b:tag>
+    <br/>
+    <b:if cond='data:caption'>
+      <span class='caption'><data:caption/></span>
+    </b:if>
+  </div>
+</b:includable>
+        <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .image-widget-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+      </b:widget>
+      <b:widget id='Image4' locked='true' title='Public Notice 4' type='Image' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='displayUrl'>#</b:widget-setting>
+          <b:widget-setting name='displayHeight'>600</b:widget-setting>
+          <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+          <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+          <b:widget-setting name='displayWidth'>800</b:widget-setting>
+          <b:widget-setting name='link'>#</b:widget-setting>
+          <b:widget-setting name='caption'>Yahan notice ka description likho. Lamba text hone par card ke andar scroll hoga.</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <div class='notice-card'>
+    <h4 class='notice-title'><data:title/></h4>
+    <div class='notice-desc'><data:caption/></div>
+    <b:if cond='data:link != &quot;&quot;'><a class='notice-more' expr:href='data:link'>Know More</a></b:if>
+  </div>
+</b:includable>
+        <b:includable id='content'>
+  <div class='widget-content'>
+    <b:tag cond='data:link' expr:href='data:link' name='a'>
+      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+        <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+        <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+        <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+        <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+      </img>
+    </b:tag>
+    <br/>
+    <b:if cond='data:caption'>
+      <span class='caption'><data:caption/></span>
+    </b:if>
+  </div>
+</b:includable>
+        <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .image-widget-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+      </b:widget>
+    </b:section>
+    </div>
+
+    <div class='L-div'>
+    <b:section class='benefit-section' id='benefit-section' maxwidgets='1' name='BENEFIT' showaddelement='false'>
+      <b:widget id='TextList3' locked='true' title='Benefiting citizens applying for Passport' type='TextList' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='shownum'>5</b:widget-setting>
+          <b:widget-setting name='item-4'>Write to our Helpdesk</b:widget-setting>
+          <b:widget-setting name='item-3'>We are available 24/7 to help you with your Passport journey.</b:widget-setting>
+          <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          <b:widget-setting name='item-2'>Simplifying the process of getting a Passport. Making sure that each applicant is issued a Passport in a seamless and timely manner.</b:widget-setting>
+          <b:widget-setting name='item-1'>&#11088;&#11088;&#11088;&#11088;&#11088;</b:widget-setting>
+          <b:widget-setting name='item-0'>Add Background Image Here</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <b:include name='content'/>
+</b:includable>
+        <b:includable id='content'>
+ <div class='widget-content ben'>
+   <b:loop index='i' values='data:items' var='item'>
+     <b:if cond='data:i == 0 and data:item contains &quot;http&quot;'>
+       <img alt='' class='ben-bg' expr:src='data:item'/>
+     </b:if>
+   </b:loop>
+   <div class='ben-overlay'/>
+   <div class='ben-inner'>
+     <b:loop index='i' values='data:items' var='item'>
+       <b:if cond='data:i == 1'>
+         <div class='ben-stars'><data:item/></div>
+       </b:if>
+     </b:loop>
+     <h3 class='ben-title'><data:title/></h3>
+     <b:loop index='i' values='data:items' var='item'>
+       <b:if cond='data:i == 2'>
+         <p class='ben-desc'><data:item/></p>
+       <b:elseif cond='data:i == 3'/>
+         <p class='ben-sub'><data:item/></p>
+       <b:elseif cond='data:i == 4'/>
+         <a class='ben-btn' href='#'><data:item/></a>
+       </b:if>
+     </b:loop>
+   </div>
+ </div>
+</b:includable>
+      </b:widget>
+    </b:section>
+
+    <b:section class='loc-section' id='loc-section' maxwidgets='1' name='LOCATION' showaddelement='false'>
+      <b:widget id='HTML2' locked='true' title='500+ Passport Seva Locations' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<section class="psk-map-wrapper">
+  <iframe id="pskMapFrame" class="psk-map-bg" title="Passport Seva map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?ll=20,0&amp;z=1&amp;t=m&amp;ie=UTF8&amp;output=embed"></iframe>
+  <div class="psk-map-tint" id="pskMapTint"></div>
+  <div class="psk-toggle-bar" id="pskToggleBar">
+    <button type="button" class="psk-btn-reset" id="pskReset">Change Location / PIN</button>
+  </div>
+  <div class="psk-card" id="pskSearchCard">
+    <p class="psk-subtitle">Enter your PIN code</p>
+    <form id="pskForm" novalidate="novalidate">
+      <div class="psk-input-group">
+        <input type="text" id="pinInput" class="psk-input" placeholder="Enter your PIN code" maxlength="6" inputmode="numeric" autocomplete="postal-code" aria-label="PIN code"/>
+        <button type="submit" class="psk-btn-search">Search</button>
+      </div>
+    </form>
+    <div class="psk-divider">OR</div>
+    <button type="button" class="psk-btn-location" id="pskGeo">
+      <svg width="13" height="13" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></path></circle></svg>
+      Use my current location
+    </button>
+    <div class="psk-status" id="pskStatus" role="status" aria-live="polite"></div>
+  </div>
+</section>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <div class='widget-content'><data:content/></div>
+</b:includable>
+      </b:widget>
+    </b:section>
+    </div>
+
+    </b:if>
+
+    <b:if cond='!data:view.isHomepage or data:view.isLayoutMode'>
+      <div class='L-div blog-row'>
+        <div class='main-blog-wrap'>
+        <b:section class='main-blog' id='main-blog' name='MAIN BLOG' showaddelement='false'>
+          <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+              <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+              <b:widget-setting name='showAuthor'>true</b:widget-setting>
+              <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+              <b:widget-setting name='reactionsLabel'/>
+              <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+              <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+              <b:widget-setting name='showLocation'>true</b:widget-setting>
+              <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+              <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+              <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+              <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+              <b:widget-setting name='showReactions'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+  <div class='blog-posts hfeed container'>
+    <b:loop index='i' values='data:posts' var='post'>
+      <b:include data='post' name='postCommentsAndAd'/>
+    </b:loop>
+  </div>
+  <b:include cond='data:view.isMultipleItems' name='postPagination'/>
+  <b:include name='feedLinks'/>
+  <b:if cond='data:blog.isGoogleEverywhereLinkTooltipEnabled'>
+    <b:include name='tooltipCss'/>
+  </b:if>
+</b:includable>
+            <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+            <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+            <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+            <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+            <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+            <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+            <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+            <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+            <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+            <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+            <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+            <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+            <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+            <b:includable id='commentsLinkIframe'>
+</b:includable>
+            <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+            <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+            <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+            <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'>    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/>    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+            <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+            <b:includable id='googlePlusShare'>
+</b:includable>
+            <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+            <b:includable id='iframeComments' var='post'>
+</b:includable>
+            <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+            <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+            <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+            <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+            <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+            <b:includable id='postBody' var='post'>
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+            <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+            <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+            <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+            <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+            <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+            <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+            <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+            <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+            <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+            <b:includable id='postMetadataJSONImage'>
+  &quot;image&quot;: {
+    &quot;@type&quot;: &quot;ImageObject&quot;,
+    <b:if cond='data:post.featuredImage.isResizable'>
+    &quot;url&quot;: &quot;<b:eval expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)'/>&quot;,
+    &quot;height&quot;: 630,
+    &quot;width&quot;: 1200
+    <b:else/>
+    &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
+    &quot;height&quot;: 348,
+    &quot;width&quot;: 1200
+    </b:if>
+  },
+</b:includable>
+            <b:includable id='postMetadataJSONPublisher'>
+ &quot;publisher&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Blogger&quot;,
+    &quot;logo&quot;: {
+      &quot;@type&quot;: &quot;ImageObject&quot;,
+      &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
+      &quot;width&quot;: 206,
+      &quot;height&quot;: 60
+    }
+  },
+</b:includable>
+            <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+            <b:includable id='postReactions'>
+</b:includable>
+            <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+            <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+            <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+            <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+            <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+            <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+            <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+            <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+            <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+            <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+            <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+            <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+            <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+        <b:section class='sidebar-section' id='sidebar' name='SIDEBAR' showaddelement='true'/>
+      </div>
+    </b:if>
+
+    
+
+    <div class='L-div'>
+    <b:section class='app-section' id='app-section' maxwidgets='1' name='DOWNLOAD APP' showaddelement='false'>
+      <b:widget id='LinkList7' locked='true' title='Download App' type='LinkList' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='shownum'>5</b:widget-setting>
+          <b:widget-setting name='link-3'>#</b:widget-setting>
+          <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          <b:widget-setting name='link-4'>#</b:widget-setting>
+          <b:widget-setting name='text-1'>QR Image 2 URL - yaha App 2 ke QR image ka link add karo</b:widget-setting>
+          <b:widget-setting name='link-1'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0eqXpvSxoq_o0GhbtCT_vfe5na-MCi0CUp-OEcXlwUOw2HznCdey_aADqXBhmxson12aUYCqLBWmFijBIfyoy3OT44YcDi65E5pdzmdvbvCYDpkjQqEM7p4TexMPxwL5HT_L7NWcwZxxWbzsfizzSp7BPM2O2oPuRdxiMxYZfRD0iUmG4Z0PMkaR9FntB/s1600/Screenshot_20261129_184304.jpg</b:widget-setting>
+          <b:widget-setting name='text-0'>QR Image 1 URL - yaha App 1 ke QR image ka link add karo</b:widget-setting>
+          <b:widget-setting name='link-2'><![CDATA[https://upload.wikimedia.org/wikipedia/commons/b/bd/Emblem_of_India_%28gold%29.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original]]></b:widget-setting>
+          <b:widget-setting name='text-3'>Passport Seva App  (For Applicants)</b:widget-setting>
+          <b:widget-setting name='link-0'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdiDrORKPROf6h6AuV7NvsUNCqDPajflDAzzNF-SSJm4fTAzADWUZjNrwLLSSBKlZvrU9q0C4yDFA6WJeSXuZoZzAbKGmlzQA5P9DupFsOn5YsoUMd4lPR6qZNMJjoJkBQrw404CqAI0iVqhJ7bKWiq0K0k0Wz_NesJSKja1xxp5D0DZ2xldEGQrcQ5IUy/s1600/Screenshot_20261129_184158.jpg</b:widget-setting>
+          <b:widget-setting name='text-2'>Mobile Image URL - yaha mobile mockup image ka link add karo</b:widget-setting>
+          <b:widget-setting name='text-4'>Passport Seva Police App  (Exclusive for Police Users)</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+        <b:includable id='content'>
+<div class='widget-content app'>
+  <div class='app-card'>
+    <b:loop index='i' values='data:links' var='link'>
+      <b:if cond='data:i == 0'>
+        <b:if cond='data:link.target != &quot;#&quot;'>
+          <img alt='QR code' class='app-qr' expr:src='data:link.target' loading='lazy'/>
+        <b:else/>
+          <div class='app-ph'>QR</div>
+        </b:if>
+      <b:elseif cond='data:i == 3'/>
+        <a class='app-name' expr:href='data:link.target'><data:link.name/></a>
+      </b:if>
+    </b:loop>
+  </div>
+  <div class='app-card'>
+    <b:loop index='i' values='data:links' var='link'>
+      <b:if cond='data:i == 1'>
+        <b:if cond='data:link.target != &quot;#&quot;'>
+          <img alt='QR code' class='app-qr' expr:src='data:link.target' loading='lazy'/>
+        <b:else/>
+          <div class='app-ph'>QR</div>
+        </b:if>
+      <b:elseif cond='data:i == 4'/>
+        <a class='app-name' expr:href='data:link.target'><data:link.name/></a>
+      </b:if>
+    </b:loop>
+  </div>
+  <div class='app-phone'>
+    <b:loop index='i' values='data:links' var='link'>
+      <b:if cond='data:i == 2'>
+        <b:if cond='data:link.target != &quot;#&quot;'>
+          <img alt='Mobile app' class='app-mobile' expr:src='data:link.target' loading='lazy'/>
+        <b:else/>
+          <div class='app-ph phone'>Mobile</div>
+        </b:if>
+      </b:if>
+    </b:loop>
+  </div>
+</div>
+</b:includable>
+      </b:widget>
+    </b:section>
+    </div>
+
+    <footer class='psFooter'>
+      <b:section class='foot-bg-wrap' id='footer-bg' maxwidgets='1' name='FOOTER BG IMAGE' showaddelement='true'>
+        <b:widget id='Image5' locked='false' title='Footer Background' type='Image' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'>#</b:widget-setting>
+            <b:widget-setting name='displayHeight'>600</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+            <b:widget-setting name='displayWidth'>1600</b:widget-setting>
+            <b:widget-setting name='link'/>
+            <b:widget-setting name='caption'/>
+          </b:widget-settings>
+          <b:includable id='main'>
+<b:if cond='data:sourceUrl contains &quot;http&quot;'>
+  <img alt='' class='foot-bg-img' expr:src='data:sourceUrl'/>
+  <div class='foot-bg-overlay'/>
+</b:if>
+</b:includable>
+          <b:includable id='content'>
+  <div class='widget-content'>
+    <b:tag cond='data:link' expr:href='data:link' name='a'>
+      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+        <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+        <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+        <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+        <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+      </img>
+    </b:tag>
+    <br/>
+    <b:if cond='data:caption'>
+      <span class='caption'><data:caption/></span>
+    </b:if>
+  </div>
+</b:includable>
+          <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .image-widget-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+        </b:widget>
+      </b:section>
+      <div class='L-div foot-row'>
+      <b:section class='footer-links' id='footer-left' maxwidgets='3' name='FOOTER LEFT' showaddelement='false'>
+        <b:widget id='LinkList8' locked='true' title='External Links' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='link-5'>#</b:widget-setting>
+            <b:widget-setting name='link-3'>#</b:widget-setting>
+            <b:widget-setting name='link-4'>#</b:widget-setting>
+            <b:widget-setting name='text-1'>Your text here 2</b:widget-setting>
+            <b:widget-setting name='text-0'>Your text here 1</b:widget-setting>
+            <b:widget-setting name='text-3'>Your text here 4</b:widget-setting>
+            <b:widget-setting name='text-2'>Your text here 3</b:widget-setting>
+            <b:widget-setting name='text-5'>Your text here 6</b:widget-setting>
+            <b:widget-setting name='text-4'>Your text here 5</b:widget-setting>
+            <b:widget-setting name='shownum'>6</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='link-1'>#</b:widget-setting>
+            <b:widget-setting name='link-2'>#</b:widget-setting>
+            <b:widget-setting name='link-0'>#</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='fcol fcol-ext'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</div>
+</b:includable>
+          <b:includable id='content'>
+<div class='widget-content'>
+  <ul>
+    <b:loop values='data:links' var='link'>
+      <li><a expr:href='data:link.target'><data:link.name/></a></li>
+    </b:loop>
+  </ul>
+</div>
+</b:includable>
+        </b:widget>
+        <b:widget id='LinkList9' locked='true' title='Legal Information' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='shownum'>4</b:widget-setting>
+            <b:widget-setting name='link-3'>#</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='text-1'>Privacy Policy</b:widget-setting>
+            <b:widget-setting name='link-1'>/p/privacy-policy.html</b:widget-setting>
+            <b:widget-setting name='text-0'><![CDATA[Terms & Conditions]]></b:widget-setting>
+            <b:widget-setting name='link-2'>#</b:widget-setting>
+            <b:widget-setting name='text-3'>Hyperlinking Policy</b:widget-setting>
+            <b:widget-setting name='link-0'>#</b:widget-setting>
+            <b:widget-setting name='text-2'>Copyright Policy</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='fcol fcol-legal'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</div>
+</b:includable>
+          <b:includable id='content'>
+<div class='widget-content'>
+  <ul>
+    <b:loop values='data:links' var='link'>
+      <li><a expr:href='data:link.target'><data:link.name/></a></li>
+    </b:loop>
+  </ul>
+</div>
+</b:includable>
+        </b:widget>
+        <b:widget id='LinkList10' locked='true' title='Help' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='shownum'>3</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='text-1'>Feedback / Grievance</b:widget-setting>
+            <b:widget-setting name='link-1'>#</b:widget-setting>
+            <b:widget-setting name='text-0'>FAQs</b:widget-setting>
+            <b:widget-setting name='link-2'>/p/contact.html</b:widget-setting>
+            <b:widget-setting name='link-0'>#</b:widget-setting>
+            <b:widget-setting name='text-2'>Contact</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='fcol fcol-help'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</div>
+</b:includable>
+          <b:includable id='content'>
+<div class='widget-content'>
+  <ul>
+    <b:loop values='data:links' var='link'>
+      <li><a expr:href='data:link.target'><data:link.name/></a></li>
+    </b:loop>
+  </ul>
+</div>
+</b:includable>
+        </b:widget>
+      </b:section>
+      <b:section class='footer-links' id='footer-right' maxwidgets='4' name='FOOTER RIGHT' showaddelement='false'>
+        <b:widget id='LinkList11' locked='true' title='Connect with Us' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='shownum'>4</b:widget-setting>
+            <b:widget-setting name='link-3'>#</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='text-1'><![CDATA[<i class="bi bi-twitter-x" aria-hidden="true"></i>]]></b:widget-setting>
+            <b:widget-setting name='link-1'>#</b:widget-setting>
+            <b:widget-setting name='text-0'><![CDATA[<i class="bi bi-facebook" aria-hidden="true"></i>]]></b:widget-setting>
+            <b:widget-setting name='link-2'>#</b:widget-setting>
+            <b:widget-setting name='text-3'><![CDATA[<i class="bi bi-instagram" aria-hidden="true"></i>]]></b:widget-setting>
+            <b:widget-setting name='link-0'>#</b:widget-setting>
+            <b:widget-setting name='text-2'><![CDATA[<i class="bi bi-youtube" aria-hidden="true"></i>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='fcol fcol-connect'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</div>
+</b:includable>
+          <b:includable id='content'>
+<div class='widget-content'>
+  <ul class='social'>
+    <b:loop values='data:links' var='link'>
+      <li><a expr:aria-label='data:link.name' expr:href='data:link.target' rel='noopener' target='_blank'><data:link.name/></a></li>
+    </b:loop>
+  </ul>
+</div>
+</b:includable>
+        </b:widget>
+        <b:widget id='Text3' locked='true' title='Helpline' type='Text' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='content'>Your text here 4</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='fcol fcol-call'>
+  <b:include name='widget-title'/>
+  <div class='widget-content fcall'><data:content/></div>
+</div>
+</b:includable>
+        </b:widget>
+        <b:widget id='Text4' locked='true' title='Footer Message' type='Text' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='content'>Your footer message here</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='fmsg'>
+  <div class='widget-content'><data:content/></div>
+</div>
+</b:includable>
+        </b:widget>
+        <b:widget id='Text5' locked='true' title='Copyright' type='Text' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='content'>&#169; 2026 Passport Seva. All rights reserved.</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+<div class='fcopy'>
+  <div class='widget-content'><data:content/></div>
+</div>
+</b:includable>
+        </b:widget>
+      </b:section>
+      </div>
+    </footer>
+
+    <div class='L-div'>
+    <b:if cond='data:view.isLayoutMode or data:view.isError'>
+      <b:section class='error' id='error-404' name='ERROR 404' showaddelement='false'>
+        <b:widget id='TextList1' locked='true' title='Take me back' type='TextList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='shownum'>3</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='item-2'><![CDATA[We can't seem to find the page you are looking for, we'll fix that soon but for now you can return to the home page]]></b:widget-setting>
+            <b:widget-setting name='item-1'><![CDATA[Something's wrong]]></b:widget-setting>
+            <b:widget-setting name='item-0'>&#175;\_(ツ)_/&#175;</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <b:include name='content'/>
+          </b:includable>
+          <b:includable id='content'>
+            <b:loop index='error' values='data:items' var='item'>
+              <b:if cond='data:error == 0'>
+                <div class='e'><data:item/></div>
+              <b:elseif cond='data:error == 1'/>
+                <div class='t'><data:item/></div>
+              <b:elseif cond='data:error == 2'/>
+                <p class='t opacity'><data:item/></p>
+              </b:if>
+</b:loop>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </b:if>
+    <b:section class='cookie-consent' id='cookie-consent' maxwidgets='1' name='COOKIE CONSENT' showaddelement='false'>
+      <b:widget id='LinkList404' locked='true' title='Cookie consent' type='LinkList' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          <b:widget-setting name='text-1'>Learn more</b:widget-setting>
+          <b:widget-setting name='link-1'>#</b:widget-setting>
+          <b:widget-setting name='text-0'>Text</b:widget-setting>
+          <b:widget-setting name='link-2'>custom_text</b:widget-setting>
+          <b:widget-setting name='link-0'>We use cookies to understand how you use our site and improve your experience. This includes personalized content and advertising....</b:widget-setting>
+          <b:widget-setting name='text-2'>Accept</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:include name='content'/>
+        </b:includable>
+        <b:includable id='content'>
+          <div class='nJ cookie'>
+            <p>
+              <b:loop index='i' values='data:links' var='link'>
+                <b:if cond='data:i &lt;= 1'>
+                  <b:if cond='data:link.name == &quot;Text&quot;'>
+                    <span class='opacity'><data:link.target/></span>
+                  </b:if>
+                  <b:if cond='data:i == 1'>
+                    <a class='extL opacity' expr:aria-label='data:link.name' expr:data-text='data:link.name' expr:href='data:link.target' rel='noreferrer' target='_blank'><data:link.name/></a>
+                  </b:if>
+                </b:if>
+              </b:loop>
+            </p>
+            <div class='flex ft'>
+              <b:loop index='i' values='data:links' var='link'>
+                <b:if cond='data:link.name == &quot;Accept&quot;'>
+                  <span class='acc'>
+                    <b:if cond='data:link.target != &quot;#&quot; and data:link.target != &quot;custom_text&quot;'>
+                      <data:link.target/>
+                    <b:else/>
+                      <data:link.name/>
+                    </b:if>
+                  </span>
+                </b:if>
+              </b:loop>
+            </div>
+          </div>
+
+          <script>/*<![CDATA[*/
+const cookieBox = document.querySelector(".nJ.cookie"), acceptBtn = cookieBox.querySelector(".acc");
+acceptBtn.onclick = () => {
+  document.cookie = "cookie=Notification; max-age=" + 60*60*24*30;
+  if (document.cookie) { cookieBox.classList.add("hidden"); }
+  else { alert("Cookie can't be set! Please unblock this site from the cookie setting of your browser."); }
+};
+let checkCookie = document.cookie.indexOf("cookie=Notification");
+checkCookie != -1 ? cookieBox.classList.add("hidden") : cookieBox.classList.remove("hidden");
+/*]]>*/</script>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    </div>
+
+    
+
+    <script>
+    //<![CDATA[
+    (function () {
+      var header  = document.getElementById('mainH');
+      var drawer  = document.getElementById('menu-drawer');
+      var overlay = document.getElementById('menu-overlay');
+      var body    = document.body;
+      if (!header || !drawer) return;
+
+      function openSearch() {
+        closeMenu();
+        header.classList.add('search-open');
+        var input = header.querySelector('.search-head input[name="q"]');
+        if (input) { setTimeout(function () { input.focus(); }, 60); }
+      }
+      function closeSearch() { header.classList.remove('search-open'); }
+
+      function openMenu() {
+        closeSearch();
+        body.classList.add('menu-open');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+      function closeMenu() {
+        body.classList.remove('menu-open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+
+      var links = header.querySelectorAll('.head-icons a');
+      for (var i = 0; i < links.length; i++) {
+        (function (a) {
+          var href = (a.getAttribute('href') || '').replace(/\/+$/, '');
+          if (/\/search$/.test(href)) {
+            a.addEventListener('click', function (e) { e.preventDefault(); openSearch(); });
+          } else if (/\/menu$/.test(href)) {
+            a.addEventListener('click', function (e) { e.preventDefault(); openMenu(); });
+          }
+        })(links[i]);
+      }
+
+      for (var k = 0; k < links.length; k++) {
+        var svg = links[k].querySelector('svg, img');
+        var ok = svg && svg.getBoundingClientRect().width > 1;
+        if (!ok) links[k].classList.add('no-icon');
+      }
+
+      var sClose = header.querySelector('.search-close');
+      if (sClose) sClose.addEventListener('click', closeSearch);
+
+      var mClose = document.getElementById('drawer-close');
+      if (mClose) mClose.addEventListener('click', closeMenu);
+      if (overlay) overlay.addEventListener('click', closeMenu);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeSearch(); closeMenu(); }
+      });
+    })();
+
+    (function () {
+      var ticker = document.getElementById('news-ticker');
+      if (!ticker) return;
+      var track = ticker.querySelector('.ticker-track');
+      var sets = ticker.querySelectorAll('.ticker-set');
+      if (!track || sets.length < 2 || !sets[0].children.length) return;
+
+      var first = sets[0], second = sets[1];
+      var original = first.innerHTML;
+      var guard = 0;
+      while (first.scrollWidth < ticker.offsetWidth && guard < 30) {
+        first.insertAdjacentHTML('beforeend', original);
+        guard++;
+      }
+      second.innerHTML = first.innerHTML;
+      var seconds = Math.max(10, first.scrollWidth / 50);
+      track.style.animationDuration = seconds + 's';
+    })();
+    //]]>
+    </script>
+
+    <script>
+    //<![CDATA[
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var svgA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">';
+      var chevL = svgA + '<polyline points="15 18 9 12 15 6"/></svg>';
+      var chevR = svgA + '<polyline points="9 6 15 12 9 18"/></svg>';
+      var arrL = svgA + '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
+      var arrR = svgA + '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+      function initSlider(box) {
+        if (box.classList.contains('is-layout') || box.classList.contains('slider-notice')) return;
+        var track = box.querySelector(box.getAttribute('data-track') || '.slider-track');
+        if (!track) return;
+        var sel = box.getAttribute('data-slide');
+        var slides = sel ? [].slice.call(track.querySelectorAll(sel))
+                         : [].slice.call(track.children).filter(function (c) { return c.classList.contains('widget'); });
+        if (!slides.length) return;
+
+        var vp = document.createElement('div');
+        vp.className = 'slider-viewport';
+        track.parentNode.insertBefore(vp, track);
+        vp.appendChild(track);
+        var long = box.classList.contains('slider-notice');
+        var prev = document.createElement('button');
+        prev.type = 'button'; prev.className = 'slider-btn slider-prev'; prev.setAttribute('aria-label', 'Previous'); prev.innerHTML = long ? arrL : chevL;
+        var next = document.createElement('button');
+        next.type = 'button'; next.className = 'slider-btn slider-next'; next.setAttribute('aria-label', 'Next'); next.innerHTML = long ? arrR : chevR;
+        var dots = document.createElement('div');
+        dots.className = 'slider-dots';
+        vp.appendChild(prev); vp.appendChild(next);
+        vp.parentNode.insertBefore(dots, vp.nextSibling);
+
+        var interval = parseInt(box.getAttribute('data-interval'), 10) || 4500;
+        var lastTouch = 0, hover = false, page = 0, perView = 1, pages = 1;
+
+        function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
+        function measure() {
+          var w = slides[0].offsetWidth || 1;
+          perView = Math.max(1, Math.round(track.clientWidth / w));
+          var n = Math.max(1, Math.ceil(slides.length / perView));
+          if (n !== pages || dots.children.length !== n) {
+            pages = n;
+            dots.innerHTML = '';
+            for (var i = 0; i < pages; i++) {
+              (function (i) {
+                var b = document.createElement('button');
+                b.type = 'button'; b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                b.addEventListener('click', function () { lastTouch = Date.now(); goTo(i); });
+                dots.appendChild(b);
+              })(i);
+            }
+          }
+          prev.style.display = next.style.display = dots.style.display = pages < 2 ? 'none' : '';
+        }
+        function setActive(i) {
+          page = i;
+          for (var k = 0; k < dots.children.length; k++) dots.children[k].classList.toggle('active', k === i);
+        }
+        function goTo(i) {
+          i = (i + pages) % pages;
+          var target = slides[Math.min(i * perView, slides.length - 1)];
+          track.scrollTo({ left: target.offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+          setActive(i);
+        }
+        function current() {
+          var step = (slides[0].offsetWidth + gap()) * perView;
+          var i = Math.round(track.scrollLeft / step);
+          if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) i = pages - 1;
+          return Math.max(0, Math.min(pages - 1, i));
+        }
+
+        prev.addEventListener('click', function () { lastTouch = Date.now(); goTo(page - 1); });
+        next.addEventListener('click', function () { lastTouch = Date.now(); goTo(page + 1); });
+
+        var ticking = false;
+        track.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () { ticking = false; setActive(current()); });
+        }, { passive: true });
+        ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (ev) {
+          box.addEventListener(ev, function () { lastTouch = Date.now(); }, { passive: true });
+        });
+        box.addEventListener('mouseenter', function () { hover = true; });
+        box.addEventListener('mouseleave', function () { hover = false; lastTouch = Date.now(); });
+        box.addEventListener('focusin', function () { hover = true; });
+        box.addEventListener('focusout', function () { hover = false; });
+
+        var resizeT;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeT);
+          resizeT = setTimeout(function () { measure(); goTo(Math.min(page, pages - 1)); }, 150);
+        });
+
+        measure();
+        setActive(0);
+
+        if (!reduce) {
+          setInterval(function () {
+            if (pages < 2 || hover || document.hidden) return;
+            if (Date.now() - lastTouch < 6000) return;
+            goTo(page + 1);
+          }, interval);
+        }
+      }
+
+      [].forEach.call(document.querySelectorAll('[data-slider]'), initSlider);
+
+      var nums = [].slice.call(document.querySelectorAll('.stat-num[data-count]'));
+      function fmt(n) { return n.toLocaleString('en-IN'); }
+      function run(el) {
+        var end = parseInt(el.getAttribute('data-count'), 10);
+        if (isNaN(end) || reduce) return;
+        var start = null, dur = 1600;
+        function step(ts) {
+          if (start === null) start = ts;
+          var t = Math.min(1, (ts - start) / dur);
+          el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(step); else el.textContent = fmt(end);
+        }
+        requestAnimationFrame(step);
+      }
+      if (nums.length && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.5 });
+        nums.forEach(function (n) { io.observe(n); });
+      }
+    })();
+    //]]>
+    </script>
+
+    <script>
+    //<![CDATA[
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var DELAY = 4500;
+      [].forEach.call(document.querySelectorAll('.slider-notice'), function (box) {
+        if (box.classList.contains('is-layout')) return;
+        var track = box.querySelector('.slider-track');
+        if (!track) return;
+        var items = [].slice.call(track.children).filter(function (c) { return c.classList.contains('widget'); });
+        if (!items.length) return;
+
+        var vp = document.createElement('div');
+        vp.className = 'slider-viewport';
+        track.parentNode.insertBefore(vp, track);
+        vp.appendChild(track);
+
+        var n = items.length, step = 0, setW = 0;
+        var before = [], after = [];
+        if (n > 1) {
+          function makeSet() {
+            return items.map(function (it) {
+              var c = it.cloneNode(true);
+              c.removeAttribute('id');
+              [].forEach.call(c.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
+              [].forEach.call(c.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', '-1'); });
+              c.setAttribute('aria-hidden', 'true');
+              return c;
+            });
+          }
+          before = makeSet(); after = makeSet();
+          before.forEach(function (c) { track.insertBefore(c, items[0]); });
+          after.forEach(function (c) { track.appendChild(c); });
+        }
+
+        var hover = false, touching = false, resumeAt = 0, settleT;
+
+        function measure() {
+          step = n > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0;
+          setW = step * n;
+        }
+        function jump(x) {
+          track.style.scrollSnapType = 'none';
+          track.scrollLeft = x;
+          track.style.scrollSnapType = '';
+        }
+        function reset() { measure(); if (setW) jump(setW); }
+        function settle() {
+          if (!setW) return;
+          var sl = track.scrollLeft;
+          if (sl < setW - 2) jump(sl + setW);
+          else if (sl >= 2 * setW - 2) jump(sl - setW);
+        }
+
+        track.addEventListener('scroll', function () {
+          clearTimeout(settleT);
+          settleT = setTimeout(settle, 120);
+        }, { passive: true });
+
+        function later() { resumeAt = Date.now() + 5000; }
+        track.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+        track.addEventListener('touchend', function () { touching = false; later(); }, { passive: true });
+        track.addEventListener('touchcancel', function () { touching = false; later(); }, { passive: true });
+        track.addEventListener('wheel', later, { passive: true });
+        box.addEventListener('mouseenter', function () { hover = true; });
+        box.addEventListener('mouseleave', function () { hover = false; later(); });
+
+        if (!reduce && n > 1) {
+          setInterval(function () {
+            if (hover || touching || document.hidden || Date.now() < resumeAt || !step) return;
+            var i = Math.round(track.scrollLeft / step) + 1;
+            track.scrollTo({ left: i * step, behavior: 'smooth' });
+          }, DELAY);
+        }
+
+        reset();
+        window.addEventListener('load', reset);
+        var rt;
+        window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(reset, 150); });
+      });
+    })();
+    //]]>
+    </script>
+    <script>
+    //<![CDATA[
+    (function () {
+      var mapFrame = document.getElementById('pskMapFrame');
+      if (!mapFrame) return;
+      var statusText = document.getElementById('pskStatus');
+      var searchCard = document.getElementById('pskSearchCard');
+      var toggleBar = document.getElementById('pskToggleBar');
+      var mapTint = document.getElementById('pskMapTint');
+      var form = document.getElementById('pskForm');
+      var input = document.getElementById('pinInput');
+      var geoBtn = document.getElementById('pskGeo');
+      var resetBtn = document.getElementById('pskReset');
+
+      function say(msg, color) { statusText.style.color = color || '#0f62fe'; statusText.textContent = msg; }
+
+      function activateMapView(query, zoom) {
+        mapFrame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&t=&z=' + zoom + '&ie=UTF8&iwloc=&output=embed';
+        mapTint.style.display = 'none';
+        if (window.innerWidth < 768) {
+          searchCard.style.display = 'none';
+          toggleBar.style.display = 'block';
+        }
+      }
+
+      input.addEventListener('input', function () { input.value = input.value.replace(/\D/g, '').slice(0, 6); });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pin = input.value.trim();
+        if (!/^\d{6}$/.test(pin)) { say('Please enter a valid 6-digit PIN code.', '#dc2626'); return; }
+        say('Showing Passport Seva Kendra near ' + pin + '...');
+        activateMapView('Passport Seva Kendra near ' + pin, 13);
+      });
+
+      geoBtn.addEventListener('click', function () {
+        if (!navigator.geolocation) { say('Location access is not supported by your browser.', '#dc2626'); return; }
+        say('Detecting your current location...');
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          say('Showing nearby Passport Seva Kendra on map.');
+          activateMapView('Passport Seva Kendra near ' + pos.coords.latitude + ',' + pos.coords.longitude, 13);
+        }, function () {
+          say('Location permission denied. Please enter PIN code manually.', '#dc2626');
+        }, { enableHighAccuracy: true, timeout: 10000 });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        searchCard.style.display = 'block';
+        toggleBar.style.display = 'none';
+        mapTint.style.display = 'block';
+      });
+    })();
+    //]]>
+    </script>
+  </body>
+</html>
